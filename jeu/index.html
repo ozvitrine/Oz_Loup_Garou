@@ -213,6 +213,12 @@ input[type=range]{accent-color:var(--ember);width:45%;min-height:44px}
 .reveal .cardR b{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1.05}
 .reveal .cardR span{font-size:20px;font-weight:800}
 .reveal .big{font-size:clamp(40px,12vw,72px);font-weight:800}
+.victory{width:min(100%,820px);margin:18px auto 0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);text-align:center}
+.victory svg{display:block;width:100%;height:auto}
+.victory h3{margin:14px 0 4px;font-family:"IM Fell English SC",Georgia,serif;font-weight:400;font-size:clamp(28px,6vw,40px);line-height:1.05}
+.victory p{margin:0 0 16px;color:var(--soft);padding:0 16px}
+.victory svg .rise{animation:rise 1.6s ease-out both}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
 footer{padding:22px max(5vw,16px);color:var(--soft);font-size:13px;text-align:center}
 footer a{color:var(--moon)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -396,6 +402,7 @@ footer a{color:var(--moon)}
     <button class="ghost" id="tToggle">Chrono : activé</button>
     <button class="ghost" id="mToggle">Musique : activée</button>
   </div>
+  <div class="victory" id="victory" hidden></div>
   <div class="recap" id="recap" hidden></div>
   <div class="ctrl" id="tieBox" hidden><button id="tie">Égalité au vote</button><button id="juge2" hidden>Le Juge bègue demande un second vote</button></div>
   <div class="timeline" id="tl"></div>
@@ -1073,11 +1080,12 @@ $('wins').onclick=e=>{
   $('go').hidden=false;$('go').textContent='Nouvelle partie';$('go').onclick=()=>{$('go').onclick=goStep;$('newGame').dataset.confirm='1';$('newGame').click()};
   $('undo').hidden=true;$('ask').hidden=true;asks=[];
   const camp=c=>(c.realK?WOLFK.includes(c.realK):isWolfCard(c))?'loups':'village';
+  $('victory').hidden=false;$('victory').innerHTML=(VART[k]||'')+`<h3>${esc(w.n)}</h3><p>${esc(VTEXT[k]||'')}</p>`;
   $('recap').hidden=false;
   $('recap').innerHTML=`<h3>Qui était qui ?</h3><ul>`+cards.map(c=>{const isW=(k==='loups'&&camp(c)==='loups')||(k==='village'&&camp(c)==='village')||(k==='amoureux'&&G.lovers.includes(c.id))||(k===c.k);
     return `<li>${roleIcon(c.realK||c.k,c.realC||c.c,34)}<span><b>${esc(c.p||c.realN||c.n)}</b>${c.p?' · '+(c.realN||c.n):''}${c.realN?' (rôle repris par la Servante)':''}${c.was?' · ex-'+c.was:''}${G.lovers.includes(c.id)?' · Amoureux':''}${G.maire===c.id?' · Maire':''}${G.infected.has(c.id)?' · infecté':''}</span><span class="st">${dead[c.id]?esc(dead[c.id]):'en vie'}${isW?'<br><span class="win">gagnant</span>':''}</span></li>`}).join('')+
     `</ul><div class="ctrl" style="justify-content:flex-start"><button class="main" id="replay">Rejouer avec les mêmes joueurs</button></div>`;
-  $('replay').onclick=()=>{$('recap').hidden=true;dropGame();resetGame();$('game').hidden=true;$('hideBtn').hidden=true;$('newGame').hidden=true;$('setup').hidden=false;cardsReady=false;seatPick=[];show(2)};
+  $('replay').onclick=()=>{$('recap').hidden=true;$('victory').hidden=true;dropGame();resetGame();$('game').hidden=true;$('hideBtn').hidden=true;$('newGame').hidden=true;$('setup').hidden=false;cardsReady=false;seatPick=[];show(2)};
 };
 /* ---- Suivi des rôles éliminés ---- */
 const WOLFK=['loups','loupblanc','infect','gml'];
@@ -1272,6 +1280,57 @@ function reveal(intro,who,bodyFn,done){
 }
 const cardHTML=c=>`<div class="cardR">${roleIcon(isWolfCard(c)&&c.k!=='loups'&&G.infected.has(c.id)?'loups':c.k,isWolfCard(c)&&G.infected.has(c.id)?R.loups.c:R[c.k].c,130)}<span>${esc(c.p||'Ce joueur')}</span><b>${G.infected.has(c.id)?'Loup-Garou':roleName(c)}</b>${G.infected.has(c.id)?'<small>(infecté)</small>':''}</div>`;
 
+
+/* ---- Illustrations de fin de partie, une par victoire ---- */
+const VART=(()=>{
+  const wolfHowl=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${f}"><path d="M20 100 C18 90 20 80 26 72 C22 62 26 50 32 44 C34 38 36 32 38 26 L35 14 L43 21 C47 19 50 17 54 14 L70 4 L72 8 L62 16 L67 19 L56 25 C54 31 54 37 57 43 L62 47 L58 50 L62 55 L58 58 C59 62 59 66 58 68 L60 86 L65 98 L54 100 L53 90 L49 100 Z"/><path d="M24 97 C8 100 0 90 3 80 C8 87 15 90 25 88 Z"/></g>`;
+  const person=(x,y,s,f,up)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${f}"><circle cx="0" cy="-36" r="7"/><path d="M-9 0 L-7 -25 Q0 -29 7 -25 L9 0Z"/>${up?'<path d="M-6 -24 L-15 -44 L-12 -45 L-3 -27Z M6 -24 L15 -44 L12 -45 L3 -27Z"/>':'<path d="M-6 -24 L-11 -8 L-8 -7 L-4 -20Z M6 -24 L11 -8 L8 -7 L4 -20Z"/>'}</g>`;
+  const houses=(f,lit)=>`<g fill="${f}"><path d="M20 210 V180 L45 160 L70 180 V210Z"/><path d="M72 210 V170 L100 148 L128 170 V210Z"/><path d="M135 210 V140 L148 105 L161 140 V210Z"/><path d="M165 210 V178 L190 158 L215 178 V210Z"/><path d="M290 210 V176 L316 156 L342 176 V210Z"/><path d="M345 210 V184 L366 168 L387 184 V210Z"/></g>${lit?`<g fill="#ffd27a"><rect x="40" y="188" width="8" height="9"/><rect x="95" y="182" width="9" height="10"/><rect x="185" y="186" width="8" height="9"/><rect x="310" y="185" width="9" height="9"/></g>`:''}`;
+  const stars=(n,seed)=>{let r=seed,o='';for(let i=0;i<n;i++){r=(r*9301+49297)%233280;const x=r/233280*400;r=(r*9301+49297)%233280;const y=r/233280*140;o+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(i%3?0.9:1.4)}" fill="#f4ead2" opacity=".8"/>`}return o};
+  const wrap=(id,defs,body)=>`<svg viewBox="0 0 400 260" role="img" aria-label="${id}"><defs>${defs}</defs>${body}</svg>`;
+  return {
+    village:wrap('Le village gagne','<linearGradient id="vSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7aa0d8"/><stop offset=".55" stop-color="#ffb877"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>',
+      `<rect width="400" height="260" fill="url(#vSky)"/><circle cx="250" cy="200" r="60" fill="#fff3c4"/><g stroke="#fff3c4" stroke-width="3" opacity=".7">${[...Array(9)].map((_,i)=>{const a=Math.PI*(1+i/8);return `<line x1="${250+75*Math.cos(a)}" y1="${200+75*Math.sin(a)}" x2="${250+105*Math.cos(a)}" y2="${200+105*Math.sin(a)}"/>`}).join('')}</g>
+      ${houses('#5a3d2b',true)}<rect y="208" width="400" height="52" fill="#4a7a3a"/>
+      <g class="rise">${person(70,250,1.1,'#2b1d14',1)}${person(120,252,1.25,'#2b1d14',1)}${person(170,250,1.05,'#2b1d14',0)}${person(215,253,1.3,'#2b1d14',1)}${person(265,250,1.1,'#2b1d14',1)}${person(310,252,1.2,'#2b1d14',0)}</g>
+      <path d="M330 248 l40 -4 l6 4 l-6 4z" fill="#2b1d14" opacity=".8"/><text x="352" y="240" font-size="10" fill="#2b1d14" opacity=".7">✝</text>`),
+    loups:wrap('Les loups gagnent','<linearGradient id="lSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0d12"/><stop offset="1" stop-color="#0c1426"/></linearGradient><radialGradient id="lMoon"><stop offset=".6" stop-color="#e4384a"/><stop offset="1" stop-color="#e4384a" stop-opacity="0"/></radialGradient>',
+      `<rect width="400" height="260" fill="url(#lSky)"/>${stars(25,7)}<circle cx="200" cy="105" r="95" fill="url(#lMoon)" opacity=".5"/><circle cx="200" cy="105" r="62" fill="#d9433b"/>
+      ${houses('#05080f',false)}<path d="M0 260 V200 Q120 150 200 175 Q300 145 400 195 V260Z" fill="#070b16"/>
+      <g class="rise">${wolfHowl(95,95,1.0,'#000')}${wolfHowl(165,72,1.3,'#000')}${wolfHowl(255,100,0.95,'#000')}</g>
+      <g fill="#ff3b30"><circle cx="160" cy="232" r="2"/><circle cx="167" cy="232" r="2"/><circle cx="300" cy="236" r="2"/><circle cx="307" cy="236" r="2"/></g>`),
+    amoureux:wrap('Les Amoureux gagnent','<linearGradient id="aSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1f4d"/><stop offset="1" stop-color="#5a2a55"/></linearGradient><radialGradient id="aGlow"><stop offset="0" stop-color="#ff8fb1" stop-opacity=".9"/><stop offset="1" stop-color="#ff8fb1" stop-opacity="0"/></radialGradient>',
+      `<rect width="400" height="260" fill="url(#aSky)"/>${stars(30,3)}<circle cx="320" cy="60" r="32" fill="#f4ead2"/>
+      <circle cx="200" cy="100" r="80" fill="url(#aGlow)"/><path class="rise" d="M200 140 C150 105 150 60 182 58 C192 57 200 66 200 74 C200 66 208 57 218 58 C250 60 250 105 200 140Z" fill="#ff5f8a"/>
+      <path d="M0 260 V220 Q200 180 400 220 V260Z" fill="#160d26"/>
+      ${person(185,222,1.5,'#160d26',0)}${person(215,222,1.4,'#160d26',0)}<path d="M193 205 L207 205" stroke="#160d26" stroke-width="4"/>`),
+    loupblanc:wrap('Le Loup Blanc gagne','<radialGradient id="wMoon" cx="40%" cy="35%"><stop offset="0" stop-color="#c9d6ea"/><stop offset="1" stop-color="#7f93b3"/></radialGradient>',
+      `<rect width="400" height="260" fill="#0d1a2e"/>${stars(40,11)}<circle cx="200" cy="100" r="78" fill="url(#wMoon)"/>
+      <path d="M0 260 V215 L120 190 L170 150 L230 150 L280 190 L400 215 V260Z" fill="#1f2c42"/><path d="M170 150 L230 150 L222 160 L178 160Z" fill="#eef3fa"/>
+      <g class="rise" style="filter:drop-shadow(0 0 3px #0d1a2e)">${wolfHowl(150,40,1.12,'#ffffff')}</g>
+      <g fill="#eef3fa" opacity=".7">${[...Array(28)].map((_,i)=>`<circle cx="${(i*53)%400}" cy="${(i*37)%250}" r="${i%4?1.2:2}"/>`).join('')}</g>`),
+    flute:wrap('Le Joueur de flûte gagne','<linearGradient id="fSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173a46"/><stop offset="1" stop-color="#3f7f7a"/></linearGradient>',
+      `<rect width="400" height="260" fill="url(#fSky)"/>${stars(18,5)}<path d="M0 260 V215 Q200 200 400 215 V260Z" fill="#0f2229"/>
+      <g fill="none" stroke="#5fd3c6" stroke-width="2" opacity=".55"><path d="M90 140 q20 -20 40 0 t40 0 t40 0 t40 0 t40 0"/><path d="M90 160 q20 -20 40 0 t40 0 t40 0 t40 0 t40 0"/></g>
+      <g fill="#5fd3c6" class="rise"><text x="120" y="95" font-size="30">♪</text><text x="170" y="70" font-size="24">♫</text><text x="230" y="90" font-size="28">♪</text><text x="285" y="62" font-size="22">♫</text></g>
+      ${person(80,225,1.6,'#0f2229',0)}<path d="M82 172 L118 160" stroke="#0f2229" stroke-width="4" stroke-linecap="round"/>
+      ${person(160,225,1.15,'#0f2229',0)}${person(205,225,1.1,'#0f2229',0)}${person(250,225,1.05,'#0f2229',0)}${person(295,225,1,'#0f2229',0)}${person(338,225,.95,'#0f2229',0)}`),
+    ange:wrap('L\'Ange gagne','<linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff59d" stop-opacity=".9"/><stop offset="1" stop-color="#fff59d" stop-opacity="0"/></linearGradient>',
+      `<rect width="400" height="260" fill="#1b2240"/>${stars(30,9)}<path d="M150 0 H250 L320 260 H80Z" fill="url(#gBeam)" opacity=".55"/>
+      <g class="rise"><ellipse cx="200" cy="62" rx="20" ry="6" fill="none" stroke="#fff59d" stroke-width="4"/><circle cx="200" cy="85" r="13" fill="#fffbe0"/>
+      <path d="M186 102 Q150 80 108 98 Q140 120 186 128Z M214 102 Q250 80 292 98 Q260 120 214 128Z" fill="#fffbe0" opacity=".9"/>
+      <path d="M186 100 H214 L228 176 H172Z" fill="#fffbe0"/></g>
+      ${houses('#0e1330',true)}<rect y="208" width="400" height="52" fill="#0e1330"/>`),
+    sectaire:wrap('Le Sectaire gagne','',
+      `<rect width="200" height="260" fill="#5a1d3f"/><rect x="200" width="200" height="260" fill="#120a1c"/>
+      <circle cx="200" cy="80" r="44" fill="none" stroke="#ce93d8" stroke-width="5"/><path d="M200 36 A44 44 0 0 1 200 124Z" fill="#ce93d8"/>
+      <g class="rise"><path d="M200 120 L242 250 H158Z" fill="#05030a"/><path d="M200 112 Q228 120 230 160 L200 150 L170 160 Q172 120 200 112Z" fill="#05030a"/><ellipse cx="200" cy="148" rx="11" ry="8" fill="#2a1338"/></g>
+      ${person(70,240,1.1,'#2a0f20',0)}${person(115,240,1.1,'#2a0f20',0)}${person(290,240,1.1,'#05030a',0)}${person(335,240,1.1,'#05030a',0)}`)
+  };
+})();
+const VTEXT={village:'Le soleil se lève sur un village libéré des loups.',loups:'La lune rouge veille sur un village vidé de ses habitants.',amoureux:'Seuls au monde, les Amoureux ont survécu à tout.',
+  loupblanc:'Le Loup-Garou Blanc hurle seul sur la montagne.',flute:'Le village tout entier suit la mélodie du Joueur de flûte.',ange:'Éliminé dès le premier vote, l\'Ange s\'élève triomphant.',sectaire:'La secte a eu raison de l\'autre moitié du village.'};
+
 /* ---- Questions au meneur : la narration suit ce qui s'est vraiment passé ---- */
 let G={};
 function resetG(){G={foxLost:false,lovers:[],prot:null,lastProt:null,victim:null,gml:null,white:null,poison:null,heal:false,infect:false,
@@ -1442,6 +1501,7 @@ function checkWin(){
 const DAYICON=s=>s.k?s.k:s.dawn?'soleil':s.elect?'capitaine':/Vote|vote/.test(s.name)?'urne':/Résultat|Bouc/.test(s.name)?'verdict':/Débat|réunit/.test(s.name)?'debat':'lune';
 
 function resetGame(){
+  $('victory').hidden=true;$('victory').innerHTML='';
   boardEdit=false;$('unlock').textContent='Corriger l\'état des joueurs';$('unlock').className='ghost';
   $('recap').hidden=true;$('undo').hidden=true;stepSnap=null;
   music.stop();elapsed=0;
