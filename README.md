@@ -15,17 +15,8 @@ chronos, ambiances sonores et narration avec les prénoms des joueurs.
 | `jeu/index.html` | Le jeu complet, jouable dans le navigateur |
 | `captures/` | Captures d'écran |
 
-## Application Android
-
 ```
-cd app
-flutter pub get
-dart run flutter_launcher_icons
-dart run flutter_native_splash:create
-flutter run
-```
-
 Toute la logique du jeu est dans `app/assets/www/index.html` ; `jeu/index.html` en est la version navigateur.
 
-© 2026 Oz-Vitrine — Christophe VIDAL. Application indépendante, non affiliée au jeu
+© 2026 Christophe VIDAL. Application indépendante, non affiliée au jeu
 « Les Loups-Garous de Thiercelieux ».
