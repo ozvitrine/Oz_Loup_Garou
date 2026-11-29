@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oz Loup-Garou — le meneur de jeu du Loup-Garou</title>
+<meta name="description" content="Oz Loup-Garou mène vos parties de Loup-Garou : distribution des rôles, appels de nuit à voix haute, chronos, ambiances sonores et narration avec les prénoms des joueurs.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{--bg:#0c1426;--bg2:#15213b;--line:#2a3757;--ink:#eef0f6;--soft:#a9b3cc;--ember:#ff7a3d;--moon:#f4ead2;--wolf:#d9433b;--gold:#ffb547}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+nav.top{border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"IM Fell English SC",Georgia,serif;font-size:22px}
+.brand img{width:36px;height:36px;border-radius:9px}
+nav.top ul{display:flex;gap:8px;list-style:none;flex-wrap:wrap}
+nav.top a.l{display:inline-block;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:7px 14px;border-radius:999px;border:1px solid var(--line)}
+nav.top a.l:hover,nav.top a.l.on{border-color:var(--ember);color:var(--ember)}
+h1,h2,h3{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(38px,7vw,62px);margin-bottom:16px}
+h2{font-size:clamp(28px,4.5vw,38px);margin:0 0 14px}
+h3{font-size:24px;margin:0 0 8px}
+.lede{color:var(--soft);font-size:19px;max-width:58ch}
+.btn{display:inline-block;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:999px;background:var(--ember);color:#1b0d05;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+section{padding:54px 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card p,.soft{color:var(--soft)}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.shots img{height:440px;border-radius:18px;border:1px solid var(--line);scroll-snap-align:start;flex:none}
+.doc h2{margin-top:38px}.doc p,.doc li{color:var(--soft);margin:8px 0}.doc ul,.doc ol{padding-left:22px}
+.doc strong{color:var(--ink)}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 9px;border-radius:999px;margin-right:6px;vertical-align:middle}
+.t-new{background:rgba(111,220,154,.15);color:#6fdc9a}.t-cur{background:rgba(255,122,61,.15);color:var(--ember)}
+header.hero{padding:60px 22px 50px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center}
+@media(max-width:700px){header.hero{grid-template-columns:1fr}header.hero img{max-width:220px!important}.shots img{height:360px}}
+footer{border-top:1px solid var(--line);margin-top:30px}
+footer .wrap{padding:24px 22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--soft);font-size:14px}
+footer ul{display:flex;gap:14px;list-style:none;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html"><img src="icone.png" alt="">Oz Loup-Garou</a><ul><li><a class="l on" href="index.html">Présentation</a></li><li><a class="l" href="guide.html">Mode d'emploi</a></li><li><a class="l" href="changelog.html">Nouveautés</a></li><li><a class="l" href="privacy.html">Confidentialité</a></li><li><a class="l" href="jeu/">Jouer</a></li></ul></div></nav>
+<header class="wrap hero">
+<div><h1>Le meneur de jeu qui ne s'endort jamais</h1>
+<p class="lede">Oz Loup-Garou anime vos parties de Loup-Garou : il distribue les rôles, appelle chaque personnage la nuit à voix haute, chronomètre les débats et raconte la partie avec les prénoms des joueurs. Le meneur peut enfin jouer l'ambiance plutôt que les règles.</p>
+<div class="cta"><a class="btn" href="jeu/">Jouer dans le navigateur</a><a class="btn ghost" href="guide.html">Mode d'emploi</a></div>
+<p class="soft" style="margin-top:14px;font-size:15px">Application Android bientôt sur Google Play.</p></div>
+<img src="icone.png" alt="Icône Oz Loup-Garou : un loup hurle devant une lune rouge" style="width:100%;max-width:360px;justify-self:center;border-radius:22%">
+</header>
+<section><div class="wrap"><h2>Aperçu</h2><div class="shots">
+<img src="captures/c1.png" alt="Choix du nombre de joueurs et des prénoms" loading="lazy">
+<img src="captures/c2.png" alt="Choix des rôles et des extensions" loading="lazy">
+<img src="captures/c3.png" alt="Distribution des rôles sur le téléphone" loading="lazy">
+<img src="captures/c4.png" alt="Appel des Loups-Garous pendant la nuit" loading="lazy">
+</div></div></section>
+<section><div class="wrap"><h2>Tout ce qu'un meneur fait, en mieux rythmé</h2><div class="grid">
+<div class="card"><h3>Préparation guidée</h3><p>Nombre de joueurs, prénoms dans l'ordre de la table, composition conseillée selon la règle, puis extensions d'un bouton.</p></div>
+<div class="card"><h3>Distribution sans cartes</h3><p>Le téléphone tire les rôles au sort et chaque joueur découvre le sien en secret. Ou utilisez vos cartes et faites le tour de table.</p></div>
+<div class="card"><h3>Nuits à voix haute</h3><p>Chaque rôle est appelé dans l'ordre officiel, avec une voix au choix pour le jour et la nuit, et la cloche du village au crépuscule.</p></div>
+<div class="card"><h3>Une narration cohérente</h3><p>Le meneur répond à quelques questions (victime, potions, vote…) et l'appli raconte : « Le village découvre le corps de Julie, qui était la Voyante. »</p></div>
+<div class="card"><h3>Ambiances et bruitages</h3><p>Hurlements au réveil des loups, marché le jour, tocsin et foule à l'exécution. Tout est généré par l'appli, sans connexion.</p></div>
+<div class="card"><h3>Extensions</h3><p>Nouvelle Lune, Le Village et Personnages : Salvateur, Corbeau, Renard, Loup Blanc, Servante dévouée, Ange…</p></div>
+<div class="card"><h3>Chronos réglables</h3><p>Durée de chaque étape, chrono désactivable, +30 s, débat qui raccourcit chaque jour.</p></div>
+<div class="card"><h3>Discret et fiable</h3><p>Écran masqué, rôles cachés, écran assombri la nuit, vibrations. La partie se reprend même si l'appli se ferme.</p></div>
+</div></div></section>
+<section><div class="wrap"><h2>Il vous faut</h2><p class="lede">8 à 18 joueurs, un meneur et un téléphone. Les cartes du jeu « Les Loups-Garous de Thiercelieux » sont facultatives : l'appli peut distribuer les rôles elle-même.</p>
+<p class="soft" style="margin-top:14px;font-size:15px">Oz Loup-Garou est une application indépendante d'aide au meneur. Elle n'est ni éditée ni approuvée par les auteurs ou l'éditeur du jeu « Les Loups-Garous de Thiercelieux ».</p></div></section>
+<footer><div class="wrap"><span>© 2026 Oz-Vitrine — Christophe VIDAL</span><ul>
+<li><a href="guide.html">Mode d'emploi</a></li><li><a href="changelog.html">Nouveautés</a></li><li><a href="privacy.html">Confidentialité</a></li><li><a href="terms.html">Conditions d'utilisation</a></li><li><a href="https://ozvitrine.github.io/">Toutes les applications Oz-Vitrine</a></li></ul></div></footer>
+</body>
+</html>
