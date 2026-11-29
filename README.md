@@ -3,8 +3,8 @@
 Le meneur de jeu du Loup-Garou : distribution des rôles, appels de nuit à voix haute,
 chronos, ambiances sonores et narration avec les prénoms des joueurs.
 
-- Site : https://ozvitrine.github.io/oz_loupgarou/
-- Jouer dans le navigateur : https://ozvitrine.github.io/oz_loupgarou/jeu/
+- Site : https://ozvitrine.github.io/Oz_Loup_Garou/
+- Jouer dans le navigateur : https://ozvitrine.github.io/Oz_Loup_Garou/jeu/
 - Toutes les applications Oz-Vitrine : https://ozvitrine.github.io/
 
 ## Contenu du dépôt
