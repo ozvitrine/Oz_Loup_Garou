@@ -209,6 +209,10 @@ input[type=range]{accent-color:var(--ember);width:45%;min-height:44px}
 @keyframes titleI{0%{opacity:0;transform:translateY(-50%) scale(1.3)}60%{opacity:1;transform:translateY(-50%) scale(.97)}to{opacity:1;transform:translateY(-50%) scale(1)}}
 #intro .skip{position:absolute;right:16px;bottom:16px;z-index:9;background:rgba(12,20,38,.7)}
 @media(prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;transition:none!important}}
+.reveal .cardR{width:min(78vw,300px);aspect-ratio:2/3;border-radius:22px;background:linear-gradient(160deg,#f4ead2,#e6d6ae);color:#1b1408;display:grid;place-items:center;align-content:center;gap:12px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 0 0 6px #d9c79c}
+.reveal .cardR b{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1.05}
+.reveal .cardR span{font-size:20px;font-weight:800}
+.reveal .big{font-size:clamp(40px,12vw,72px);font-weight:800}
 footer{padding:22px max(5vw,16px);color:var(--soft);font-size:13px;text-align:center}
 footer a{color:var(--moon)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -325,6 +329,7 @@ footer a{color:var(--moon)}
         <label class="opt">Vibration à chaque étape <select id="vib" data-def="1"><option value="1" selected>Oui</option><option value="0">Non</option></select></label>
         <label class="opt">Animation d'ouverture <select id="introOn" data-def="1"><option value="1" selected>Oui</option><option value="0">Non</option></select></label>
         <label class="opt">Ambiance musicale <select id="music" data-def="1"><option value="1" selected>Une ambiance par étape</option><option value="0">Sans musique</option></select></label>
+        <label class="opt">Pendant la voix <select id="duckOn" data-def="1"><option value="1" selected>L'ambiance baisse (conseillé)</option><option value="0">L'ambiance reste au même volume</option></select></label>
         <label class="opt">Volume de l'ambiance <input type="range" id="mvol" min="0" max="100" value="45" data-def="45" aria-label="Volume de l'ambiance"></label>
         <label class="opt">Voix du jour <select id="voiceDay" data-def=""><option value="">Automatique</option></select></label>
         <label class="opt">Voix de la nuit <select id="voiceNight" data-def=""><option value="">Comme le jour</option></select></label>
@@ -344,6 +349,7 @@ footer a{color:var(--moon)}
 
 <div class="cover" id="cover" hidden><div><svg width="90" height="90" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a9 9 0 1 0 6 14A7.5 7.5 0 0 1 15 3z" fill="#2a3757"/></svg><p>Écran masqué : la partie continue.</p><p>Touchez deux fois pour revenir.</p></div></div>
 <div class="dim" id="dim"></div>
+<div class="deal reveal" id="reveal" hidden><div class="box" id="revealBox"></div></div>
 <div class="deal" id="deal" hidden><div class="box" id="dealBox"></div></div>
 <section class="stage" id="game" aria-live="polite" hidden>
   <div class="sky">
@@ -372,7 +378,6 @@ footer a{color:var(--moon)}
   <h2 class="step" id="step">Distribuez les cartes</h2>
   <p class="say" id="say">Tout est prêt. Lancez la première nuit quand le village est installé.</p>
   <div class="ctrl">
-    <button class="ghost" id="prev">◀ Précédent</button>
     <button class="main" id="go">Lancer la nuit</button>
     <button id="pause" disabled>Pause</button>
     <button class="ghost" id="next">Suivant ▶</button>
@@ -397,7 +402,8 @@ footer a{color:var(--moon)}
   <div class="board" id="board">
     <div class="bhead"><h3>Rôles en jeu</h3><span class="alive" id="alive"></span></div>
     <div class="ctrl" style="justify-content:flex-start;margin:8px 0 0"><button class="ghost" id="peek" hidden>Maintenir pour voir les rôles</button></div>
-    <p class="hint" id="hint">Touchez la carte d'un joueur éliminé quand elle est révélée. Touchez à nouveau pour annuler.</p>
+    <div class="ctrl" style="justify-content:flex-start;margin:8px 0 0"><button class="ghost" id="unlock">Corriger l'état des joueurs</button></div>
+    <p class="hint" id="hint">L'état des joueurs suit les réponses aux questions. Pour une erreur, utilisez « Corriger cette étape » ou « Corriger l'état des joueurs ».</p>
     <div class="chips" id="chips"></div>
     <div class="suggest" id="suggest" hidden></div>
     <p class="log" id="log"></p>
@@ -752,7 +758,8 @@ function playSfx(name){if($('sfx').value!=='1')return;const c=sfxCtx();if(!c)ret
 const music=(()=>{
   let ctx=null,master=null,cur=null,curName='';
   const on=()=>$('music').value==='1';
-  const vol=()=>(+$('mvol').value/100)*0.5;
+  let ducked=false;
+  const vol=()=>(+$('mvol').value/100)*0.5*(ducked?0.15:1);
   function init(){if(ctx)return;try{ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=vol();master.connect(ctx.destination)}catch(e){ctx=null}}
   function noiseBuf(){const b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
   function scene(){const g=ctx.createGain();g.gain.value=0;g.connect(master);return {g,nodes:[],timers:[]}}
@@ -802,6 +809,7 @@ const music=(()=>{
   return {
     play,
     stop(){if(ctx){stopScene(cur);cur=null}},
+    duck(d){if(ducked===d)return;ducked=d;if(ctx&&master)master.gain.setTargetAtTime(vol(),ctx.currentTime,d?.12:.45)},
     apply(){if(ctx&&master)master.gain.setTargetAtTime(vol(),ctx.currentTime,.2);if(!on())this.stop();else if(!cur&&curName&&!$('game').hidden)play(curName)},
     pause(p){if(ctx)p?ctx.suspend():ctx.resume()}
   };
@@ -821,7 +829,18 @@ function moodOf(s){
 let voiceOn=true,ac=null;
 const APP=!!window.OzTTS;
 function tts(o){try{window.OzTTS.postMessage(JSON.stringify(o))}catch(e){}}
-function stopVoice(){if(APP)tts({cmd:'stop'});else if('speechSynthesis' in window)speechSynthesis.cancel()}
+/* Pendant que la voix parle, l'ambiance s'efface puis revient */
+let duckTimer=null;
+let speaking=false,afterVoiceFn=null,speakSafety=null;
+function afterVoice(fn,pause=700){if(!speaking){setTimeout(fn,pause);return}afterVoiceFn=()=>setTimeout(fn,pause);$('next').textContent='Suivant (après la voix)'}
+function voiceStart(t){speaking=true;clearTimeout(speakSafety);speakSafety=setTimeout(()=>{if(speaking)voiceEnd()},(String(t||'').length/12)/Math.max(.5,+$('rate').value)*1000+4000);
+  if($('duckOn').value!=='1')return;music.duck(true);clearTimeout(duckTimer);
+  const est=(String(t||'').length/14)/Math.max(.5,+$('rate').value)*1000+2500;duckTimer=setTimeout(()=>music.duck(false),est)}
+function voiceEnd(){clearTimeout(duckTimer);duckTimer=setTimeout(()=>music.duck(false),350);clearTimeout(speakSafety);
+  if(!speaking)return;speaking=false;$('next').textContent='Suivant ▶';if(document.getElementById('tlab')&&steps[idx]&&$('tlab').textContent==='écoute…')$('tlab').textContent=chronoOn()?(steps[idx].isDay?'jour':'nuit'):'sans chrono';
+  const f=afterVoiceFn;afterVoiceFn=null;if(f)f()}
+window.ozSpeech=e=>{if(e==='end'||e==='cancel')voiceEnd()};
+function stopVoice(){if(APP)tts({cmd:'stop'});else if('speechSynthesis' in window)speechSynthesis.cancel();voiceEnd()}
 /* ---- Choix des voix : une pour le jour, une pour la nuit ---- */
 let VOICES=[];   // [{name, lang}]
 function savedSet(){try{return JSON.parse(localStorage.getItem('ozlg-set')||'{}')}catch(e){return {}}}
@@ -848,15 +867,17 @@ function pickVoice(night){
   return id===''?null:VOICES[+id]||null;
 }
 function speak(t,forceNight){
-  if(!voiceOn||!t)return;
+  if(!voiceOn||!t){return}
   const night=forceNight!=null?forceNight:!!(steps[idx]&&!steps[idx].isDay&&$('game').hidden===false);
   const v=pickVoice(night),pitch=+$('pitch').value;
+  voiceStart(t);
   if(APP){tts({cmd:'speak',text:t,rate:+$('rate').value,pitch,voice:v?{name:v.name,locale:v.lang}:null});return}
   if(!('speechSynthesis' in window))return;
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=+$('rate').value;u.pitch=pitch;
   const all=speechSynthesis.getVoices();
   const sv=v?all.find(x=>x.name===v.name):all.find(x=>x.lang&&x.lang.startsWith('fr'));if(sv){u.voice=sv;u.lang=sv.lang}
+  u.onend=voiceEnd;u.onerror=voiceEnd;
   speechSynthesis.speak(u);
 }
 /* Cloche d'église : partiels inharmoniques d'une vraie cloche, longue résonance */
@@ -951,6 +972,8 @@ function enter(i){
   if(i>=steps.length){newCycle();i=0}
   if(i<0)i=0;
   idx=i;const s=steps[i];
+  afterVoiceFn=null;$('next').textContent='Suivant ▶';
+  if(voiceOn&&s.say){speaking=true;clearTimeout(speakSafety);speakSafety=setTimeout(()=>{if(speaking)voiceEnd()},30000)}
   asks=[];pendingAdvance=false;$('ask').hidden=true;
   if(!s.asked){try{stepSnap=JSON.stringify({cards,dead,steps,i,G:{...G,infected:[...G.infected],charmed:[...G.charmed]}})}catch(e){stepSnap=null}}
   if(s.dawn&&!s.asked){s.say=dawn(s)}
@@ -980,6 +1003,7 @@ function enter(i){
 }
 function tick(){
   if(paused)return;
+  if(speaking){if(chronoOn())$('tlab').textContent='écoute…';return}
   elapsed++;
   if(!chronoOn()){draw();return}
   if(left<=0)return;
@@ -991,7 +1015,7 @@ function tick(){
     clearInterval(timer);
     if(s.end)speak(s.end);
     $('tlab').textContent='terminé';buzz([250,120,250]);
-    if($('auto').value==='1'){if(asks.length){pendingAdvance=true;$('ask').classList.add('flash');setTimeout(()=>$('ask').classList.remove('flash'),1100)}else setTimeout(()=>enter(idx+1),s.end?2600:1200)}
+    if($('auto').value==='1'){if(asks.length){pendingAdvance=true;$('ask').classList.add('flash');setTimeout(()=>$('ask').classList.remove('flash'),1100)}else afterVoice(()=>enter(idx+1),s.end?900:1200)}
   }
 }
 $('tMinus').onclick=()=>{if(idx<0)return;left=Math.max(1,left-30);draw()};
@@ -1002,14 +1026,17 @@ $('mToggle').onclick=()=>{$('music').value=$('music').value==='1'?'0':'1';saveSe
 const goStep=()=>{if(idx<0&&!steps.length)newCycle();enter(idx+1)};
 $('go').onclick=goStep;
 $('next').onclick=()=>{if(asks.length&&!nextWarned){nextWarned=true;$('ask').classList.add('flash');setTimeout(()=>$('ask').classList.remove('flash'),1100);return}
-  if(!steps.length)newCycle();const s=steps[idx];if(s&&s.end&&left>0)speak(s.end);enter(idx+1)};
-$('prev').onclick=()=>{if(steps.length)enter(idx-1)};
+  if(!steps.length)newCycle();
+  if(afterVoiceFn)return;
+  const s=steps[idx];
+  if(speaking){afterVoice(()=>{if(s&&s.end){speak(s.end);afterVoice(()=>enter(idx+1),600)}else enter(idx+1)},400);return}
+  if(s&&s.end&&left>0){speak(s.end);afterVoice(()=>enter(idx+1),600);return}
+  enter(idx+1)};
 $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Reprendre':'Pause';music.pause(paused);if('speechSynthesis' in window){paused?speechSynthesis.pause():speechSynthesis.resume()}};
 document.addEventListener('keydown',e=>{
   if(['INPUT','SELECT'].includes(e.target.tagName)||$('game').hidden)return;
   if(e.code==='Space'&&!$('pause').disabled){e.preventDefault();$('pause').click()}
   if(e.key==='ArrowRight')$('next').click();
-  if(e.key==='ArrowLeft')$('prev').click();
 });
 $('tie').onclick=()=>{
   const s=steps[idx],cap=isOn('capitaine')&&day>=+$('capDay').value;
@@ -1067,7 +1094,7 @@ const aliveOf=k=>cards.some(c=>c.k===k&&!dead[c.id]);
 function when(){return idx<0||!steps.length?'avant la partie':(steps[idx].phase||'').toLowerCase()}
 function renderBoard(){
   setTimeout(saveGame,0);
-  $('chips').innerHTML=cards.map(c=>`<button class="chip ${dead[c.id]?'dead':''}" data-c="${c.id}" aria-pressed="${!!dead[c.id]}">${roleIcon(c.k,c.c,30)}${lab(c)}${dead[c.id]?` <small>${dead[c.id]}</small>`:''}</button>`).join('');
+  $('chips').innerHTML=cards.map(c=>`<button class="chip ${dead[c.id]?'dead':''}" ${boardEdit?'':'aria-disabled="true"'} data-c="${c.id}" aria-pressed="${!!dead[c.id]}">${roleIcon(c.k,c.c,30)}${lab(c)}${dead[c.id]?` <small>${dead[c.id]}</small>`:''}</button>`).join('');
   const aw=cards.filter(c=>isWolfCard(c)&&!dead[c.id]).length;
   const av=cards.filter(c=>!isWolfCard(c)&&!dead[c.id]).length;
   $('alive').innerHTML=`<b>${aw+av}</b> en vie · <span class="wolf">${aw} loup${aw>1?'s':''}</span> · ${av} villageois et autres`;
@@ -1078,15 +1105,19 @@ function renderBoard(){
   else if(order.length&&aw>=av){sg.hidden=false;sg.innerHTML='Les loups sont aussi nombreux que les autres joueurs : ils ont sans doute gagné. <button class="main" data-win="loups">Les loups gagnent</button>'}
   else sg.hidden=true;
 }
+let boardEdit=false;
+$('unlock').onclick=()=>{boardEdit=!boardEdit;$('unlock').textContent=boardEdit?'Terminer les corrections':'Corriger l\'état des joueurs';$('unlock').className=boardEdit?'main':'ghost';$('board').classList.toggle('hot',boardEdit);
+  $('hint').textContent=boardEdit?'Correction manuelle : touchez un joueur pour le marquer mort ou vivant, puis « Terminer les corrections ».':'L\'état des joueurs suit les réponses aux questions. Pour une erreur, utilisez « Corriger cette étape » ou « Corriger l\'état des joueurs ».';renderBoard()};
 $('chips').onclick=e=>{
   const b=e.target.closest('[data-c]');if(!b)return;const id=b.dataset.c;
+  if(!boardEdit){$('unlock').classList.add('main');setTimeout(()=>{if(!boardEdit)$('unlock').classList.remove('main')},900);return}
   if(dead[id])delete dead[id];else{
     dead[id]=when();
     const c=cards.find(x=>x.id===id);
     if(c.k==='chasseur')$('hint').textContent='Le Chasseur est éliminé : il élimine immédiatement un autre joueur. Touchez sa carte aussi.';
     else if(c.k==='ancien')$('hint').textContent='Rappel : l\'Ancien survit à la première attaque des loups. Vérifiez avant de le marquer.';
     else if(c.k==='idiot')$('hint').textContent='Rappel : voté par le village, l\'Idiot est gracié (il perd seulement son vote).';
-    else $('hint').textContent='Touchez la carte d\'un joueur éliminé quand elle est révélée. Touchez à nouveau pour annuler.';
+    else $('hint').textContent='Correction manuelle : touchez un joueur pour le marquer mort ou vivant.';
   }
   renderBoard();
 };
@@ -1232,6 +1263,15 @@ function runIntro(){
   I.onclick=finish;$('introSkip').onclick=e=>{e.stopPropagation();finish()};
 }
 
+/* ---- Montrer une carte au joueur qui en a le pouvoir ---- */
+const roleName=c=>({loups:'Loup-Garou',villageois:'Simple villageois'})[c.k]||R[c.k].n;
+function reveal(intro,who,bodyFn,done){
+  const B=$('revealBox'),O=$('reveal');O.hidden=false;
+  B.innerHTML=`<p>Tournez l'écran vers</p><div class="who">${esc(who)}</div><p>Les autres joueurs gardent les yeux fermés.</p><button class="main" id="rvShow">${esc(intro)}</button>`;
+  $('rvShow').onclick=()=>{B.innerHTML=bodyFn()+`<button class="main" id="rvHide">Cacher</button>`;$('rvHide').onclick=()=>{O.hidden=true;B.innerHTML='';if(done)done()}};
+}
+const cardHTML=c=>`<div class="cardR">${roleIcon(isWolfCard(c)&&c.k!=='loups'&&G.infected.has(c.id)?'loups':c.k,isWolfCard(c)&&G.infected.has(c.id)?R.loups.c:R[c.k].c,130)}<span>${esc(c.p||'Ce joueur')}</span><b>${G.infected.has(c.id)?'Loup-Garou':roleName(c)}</b>${G.infected.has(c.id)?'<small>(infecté)</small>':''}</div>`;
+
 /* ---- Questions au meneur : la narration suit ce qui s'est vraiment passé ---- */
 let G={};
 function resetG(){G={foxLost:false,lovers:[],prot:null,lastProt:null,victim:null,gml:null,white:null,poison:null,heal:false,infect:false,
@@ -1265,7 +1305,7 @@ function showAsk(){
 function answer(v){
   const o=asks.shift();try{o.done(v)}catch(e){}
   renderBoard();showAsk();
-  if(!asks.length){checkWin();if(!asks.length&&pendingAdvance){pendingAdvance=false;setTimeout(()=>enter(idx+1),2500)}}
+  if(!asks.length){checkWin();if(!asks.length&&pendingAdvance){pendingAdvance=false;setTimeout(()=>afterVoice(()=>enter(idx+1),900),600)}}
 }
 $('askChips').onclick=e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const o=asks[0];if(!o)return;const id=b.dataset.a;
@@ -1276,7 +1316,7 @@ $('askChips').onclick=e=>{
 };
 $('askBtns').onclick=e=>{
   const b=e.target.closest('button');if(!b||!asks[0])return;
-  if(b.dataset.skip){asks.shift();showAsk();if(!asks.length&&pendingAdvance){pendingAdvance=false;setTimeout(()=>enter(idx+1),800)}return}
+  if(b.dataset.skip){asks.shift();showAsk();if(!asks.length&&pendingAdvance){pendingAdvance=false;afterVoice(()=>enter(idx+1),800)}return}
   if(b.dataset.v){answer(askSel.slice());return}
   answer(asks[0].opts[+b.dataset.o].v);
 };
@@ -1298,8 +1338,11 @@ function nightAsk(s){
   const k=s.k,me=firstOf(k);
   const nonWolf=c=>!isWolfCard(c);
   if(k==='corbeau'&&me)ask({q:'Quel joueur le Corbeau désigne-t-il ?',sub:'Ce joueur aura deux voix de plus au prochain vote.',pick:1,opts:[NONE],done:v=>{G.crow=v;if(v)note('Corbeau : '+(cardBy(v).p||cardBy(v).n))}});
-  if(k==='voyante'&&me)ask({q:'Quel joueur la Voyante sonde-t-elle ?',pick:1,from:c=>c.k!=='voyante',opts:[NONE],done:v=>{if(v){const c=cardBy(v);ask({q:`Montrez discrètement à la Voyante : ${c.p||'ce joueur'} est ${R[c.k].n==='Loups-Garous'?'Loup-Garou':R[c.k].n==='Simples villageois'?'Simple villageois':R[c.k].n}${G.infected.has(v)?' (infecté : Loup-Garou)':''}.`,opts:[{t:'C\'est montré',v:1,main:1}],done:()=>{}})}}});
-  if(k==='renard'&&me&&!G.foxLost&&seated())ask({q:'Quel joueur le Renard flaire-t-il ?',sub:'L\'appli vérifie ce joueur et ses deux voisins.',pick:1,opts:[NONE],done:v=>{if(!v)return;const grp=[cardBy(v),...neighbours(v)];const w=grp.some(isWolfCard);if(!w)G.foxLost=true;ask({q:w?'Faites signe OUI au Renard : il y a au moins un Loup-Garou.':'Faites signe NON au Renard : aucun loup. Il perd son pouvoir.',opts:[{t:'Fait',v:1,main:1}],done:()=>{}})}});
+  if(k==='voyante'&&me)ask({q:'Quel joueur la Voyante sonde-t-elle ?',sub:'Touchez le joueur : l\'appli montrera sa carte à la Voyante.',pick:1,from:c=>c.k!=='voyante',opts:[NONE],done:v=>{if(!v)return;const c=cardBy(v);
+    reveal('Montrer la carte',me.p?me.p+', la Voyante':'la Voyante',()=>`<p>${esc(me.p||'Voyante')}, voici la carte de :</p>`+cardHTML(c));note('La Voyante a vu la carte de '+(c.p||c.n))}});
+  if(k==='renard'&&me&&!G.foxLost&&seated())ask({q:'Quel joueur le Renard flaire-t-il ?',sub:'L\'appli vérifie ce joueur et ses deux voisins, puis montre la réponse au Renard.',pick:1,opts:[NONE],done:v=>{if(!v)return;const grp=[cardBy(v),...neighbours(v)];const w=grp.some(isWolfCard);if(!w)G.foxLost=true;
+    reveal('Montrer la réponse',me.p?me.p+', le Renard':'le Renard',()=>`<p>Autour de ${esc(grp.map(x=>x.p||x.n).join(', '))} :</p><div class="cardR">${roleIcon(w?'loups':'renard',w?R.loups.c:R.renard.c,130)}<b>${w?'Oui, au moins un Loup-Garou !':'Aucun Loup-Garou'}</b>${w?'':'<span>Tu perds ton flair.</span>'}</div>`);note('Renard : '+(w?'loup flairé':'aucun loup, pouvoir perdu'))}});
+  if(k==='voleur'&&me&&seated())ask({q:'Montrer les deux cartes du centre au Voleur ?',opts:[{t:'Montrer les cartes',v:'y',main:1}],done:()=>reveal('Montrer les cartes',me.p?me.p+', le Voleur':'le Voleur',()=>`<p>Les deux cartes du centre :</p><div style="display:flex;gap:10px">${[0,1].map(()=>`<div class="cardR" style="width:min(38vw,150px)">${roleIcon('villageois',R.villageois.c,70)}<b style="font-size:20px">Simple villageois</b></div>`).join('')}</div>`)});
   if(k==='voleur'&&me&&seated())ask({q:'Le Voleur échange-t-il sa carte ?',sub:'Les deux cartes du centre sont des Simples villageois.',opts:[{t:'Non, il garde sa carte',v:'n'},{t:'Oui, il devient Simple villageois',v:'y'}],done:v=>{if(v==='y'){const c=me;c.k='villageois';c.n='Villageois (ex-Voleur)';c.c=R.villageois.c;note((c.p||'Le Voleur')+' devient Simple villageois')}}});
   if(k==='cupidon'&&me)ask({q:'Qui sont les deux Amoureux ?',sub:'Touchez les deux cartes, puis Valider.',pick:2,done:v=>{G.lovers=v||[];if(v)note('Amoureux : '+v.map(x=>(cardBy(x).p||cardBy(x).n)).join(' et '))}});
   if(k==='salvateur'&&me)ask({q:'Qui le Salvateur protège-t-il ?',sub:G.lastProt?'Il ne peut pas protéger deux nuits de suite le même joueur.':'',pick:1,from:c=>c.id!==G.lastProt,opts:[NONE],done:v=>{G.prot=v}});
@@ -1399,6 +1442,7 @@ function checkWin(){
 const DAYICON=s=>s.k?s.k:s.dawn?'soleil':s.elect?'capitaine':/Vote|vote/.test(s.name)?'urne':/Résultat|Bouc/.test(s.name)?'verdict':/Débat|réunit/.test(s.name)?'debat':'lune';
 
 function resetGame(){
+  boardEdit=false;$('unlock').textContent='Corriger l\'état des joueurs';$('unlock').className='ghost';
   $('recap').hidden=true;$('undo').hidden=true;stepSnap=null;
   music.stop();elapsed=0;
   $('go').onclick=goStep;$('tieBox').hidden=true;renderWins();
