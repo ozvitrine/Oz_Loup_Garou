@@ -14,7 +14,6 @@ chronos, ambiances sonores et narration avec les prénoms des joueurs.
 | `index.html`, `guide.html`, `changelog.html`, `privacy.html`, `terms.html` | Site GitHub Pages |
 | `jeu/index.html` | Le jeu complet, jouable dans le navigateur |
 | `captures/` | Captures d'écran |
-| `app/` | Code source de l'application Android (Flutter) |
 
 ## Application Android
 
