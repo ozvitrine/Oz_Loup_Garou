@@ -325,7 +325,6 @@ footer a{color:var(--moon)}
         <label class="opt">Vibration à chaque étape <select id="vib" data-def="1"><option value="1" selected>Oui</option><option value="0">Non</option></select></label>
         <label class="opt">Animation d'ouverture <select id="introOn" data-def="1"><option value="1" selected>Oui</option><option value="0">Non</option></select></label>
         <label class="opt">Ambiance musicale <select id="music" data-def="1"><option value="1" selected>Une ambiance par étape</option><option value="0">Sans musique</option></select></label>
-        <label class="opt">Pendant la voix <select id="duckOn" data-def="1"><option value="1" selected>L'ambiance baisse (conseillé)</option><option value="0">L'ambiance reste au même volume</option></select></label>
         <label class="opt">Volume de l'ambiance <input type="range" id="mvol" min="0" max="100" value="45" data-def="45" aria-label="Volume de l'ambiance"></label>
         <label class="opt">Voix du jour <select id="voiceDay" data-def=""><option value="">Automatique</option></select></label>
         <label class="opt">Voix de la nuit <select id="voiceNight" data-def=""><option value="">Comme le jour</option></select></label>
@@ -753,8 +752,7 @@ function playSfx(name){if($('sfx').value!=='1')return;const c=sfxCtx();if(!c)ret
 const music=(()=>{
   let ctx=null,master=null,cur=null,curName='';
   const on=()=>$('music').value==='1';
-  let ducked=false;
-  const vol=()=>(+$('mvol').value/100)*0.5*(ducked?0.15:1);
+  const vol=()=>(+$('mvol').value/100)*0.5;
   function init(){if(ctx)return;try{ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=vol();master.connect(ctx.destination)}catch(e){ctx=null}}
   function noiseBuf(){const b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
   function scene(){const g=ctx.createGain();g.gain.value=0;g.connect(master);return {g,nodes:[],timers:[]}}
@@ -804,7 +802,6 @@ const music=(()=>{
   return {
     play,
     stop(){if(ctx){stopScene(cur);cur=null}},
-    duck(d){if(ducked===d)return;ducked=d;if(ctx&&master)master.gain.setTargetAtTime(vol(),ctx.currentTime,d?.12:.45)},
     apply(){if(ctx&&master)master.gain.setTargetAtTime(vol(),ctx.currentTime,.2);if(!on())this.stop();else if(!cur&&curName&&!$('game').hidden)play(curName)},
     pause(p){if(ctx)p?ctx.suspend():ctx.resume()}
   };
@@ -824,13 +821,7 @@ function moodOf(s){
 let voiceOn=true,ac=null;
 const APP=!!window.OzTTS;
 function tts(o){try{window.OzTTS.postMessage(JSON.stringify(o))}catch(e){}}
-/* Pendant que la voix parle, l'ambiance s'efface puis revient */
-let duckTimer=null;
-function voiceStart(t){if($('duckOn').value!=='1')return;music.duck(true);clearTimeout(duckTimer);
-  const est=(String(t||'').length/14)/Math.max(.5,+$('rate').value)*1000+2500;duckTimer=setTimeout(()=>music.duck(false),est)}
-function voiceEnd(){clearTimeout(duckTimer);duckTimer=setTimeout(()=>music.duck(false),350)}
-window.ozSpeech=e=>{if(e==='end'||e==='cancel')voiceEnd()};
-function stopVoice(){if(APP)tts({cmd:'stop'});else if('speechSynthesis' in window)speechSynthesis.cancel();voiceEnd()}
+function stopVoice(){if(APP)tts({cmd:'stop'});else if('speechSynthesis' in window)speechSynthesis.cancel()}
 /* ---- Choix des voix : une pour le jour, une pour la nuit ---- */
 let VOICES=[];   // [{name, lang}]
 function savedSet(){try{return JSON.parse(localStorage.getItem('ozlg-set')||'{}')}catch(e){return {}}}
@@ -860,14 +851,12 @@ function speak(t,forceNight){
   if(!voiceOn||!t)return;
   const night=forceNight!=null?forceNight:!!(steps[idx]&&!steps[idx].isDay&&$('game').hidden===false);
   const v=pickVoice(night),pitch=+$('pitch').value;
-  voiceStart(t);
   if(APP){tts({cmd:'speak',text:t,rate:+$('rate').value,pitch,voice:v?{name:v.name,locale:v.lang}:null});return}
   if(!('speechSynthesis' in window))return;
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=+$('rate').value;u.pitch=pitch;
   const all=speechSynthesis.getVoices();
   const sv=v?all.find(x=>x.name===v.name):all.find(x=>x.lang&&x.lang.startsWith('fr'));if(sv){u.voice=sv;u.lang=sv.lang}
-  u.onend=voiceEnd;u.onerror=voiceEnd;
   speechSynthesis.speak(u);
 }
 /* Cloche d'église : partiels inharmoniques d'une vraie cloche, longue résonance */
