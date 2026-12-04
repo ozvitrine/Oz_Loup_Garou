@@ -325,8 +325,8 @@ footer a{color:var(--moon)}
         <label class="dur">Loups-Garous <input type="number" id="tWolves" min="10" max="300" step="5" value="45" data-def="45"></label>
         <label class="dur">Réveil du village <input type="number" id="tWake" min="5" max="300" step="5" value="25" data-def="25"></label>
         <label class="dur">Élection du Maire <input type="number" id="tElect" min="30" max="900" step="15" value="120" data-def="120"></label>
-        <label class="dur">Débat <input type="number" id="tDebate" min="30" max="1800" step="15" value="300" data-def="300"></label>
-        <label class="dur">Vote <input type="number" id="tVote" min="10" max="300" step="5" value="60" data-def="60"></label>
+        <label class="dur">Débat <input type="number" id="tDebate" min="30" max="1800" step="15" value="180" data-def="180"></label>
+        <label class="dur">Vote <input type="number" id="tVote" min="10" max="300" step="5" value="30" data-def="30"></label>
         <label class="dur">Résultat <input type="number" id="tResult" min="5" max="300" step="5" value="20" data-def="20"></label>
       </div>
       <div class="opts" style="margin:14px 0 10px">
@@ -980,7 +980,7 @@ function draw(){
   $('time').textContent=fmt(Math.max(0,left));$('ring').style.strokeDashoffset=total?1068*(1-Math.max(0,left)/total):0}
 function enter(i){
   clearInterval(timer);
-  if(i>=steps.length){if(night>=2){clearInterval(timer);try{music.pause(true)}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(window.ozDemoEnd)window.ozDemoEnd();return}newCycle();i=0}
+  if(i>=steps.length){if(night>=1){clearInterval(timer);try{music.pause(true)}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(window.ozDemoEnd)window.ozDemoEnd();return}newCycle();i=0}
   if(i<0)i=0;
   idx=i;const s=steps[i];
   afterVoiceFn=null;$('next').textContent='Suivant ▶';
@@ -1365,12 +1365,12 @@ function showAsk(){
   $('askChips').innerHTML=list.map(c=>`<button class="chip" data-a="${c.id}">${roleIcon(c.k,c.c,30)}${lab(c)}</button>`).join('');
   $('askBtns').innerHTML=(o.opts||[]).map((x,i)=>`<button class="${x.main?'main':'ghost'}" data-o="${i}">${x.t}</button>`).join('')
     +(o.pick===2?'<button class="main" data-v="1" disabled>Valider</button>':'')
-    +'<button class="ghost" data-skip="1">Passer</button>';
+    +'<button class="ghost" data-skip="1">Passer</button>';$('askBtns').style.justifyContent=o.center?'center':'';
 }
 function answer(v){
   const o=asks.shift();try{o.done(v)}catch(e){}
   renderBoard();showAsk();
-  if(!asks.length){checkWin();if(!asks.length&&pendingAdvance){pendingAdvance=false;setTimeout(()=>afterVoice(()=>enter(idx+1),900),600)}}
+  if(!asks.length){checkWin();if(!asks.length&&!pendingAdvance)$('next').classList.add('ready');if(!asks.length&&pendingAdvance){pendingAdvance=false;setTimeout(()=>afterVoice(()=>enter(idx+1),900),600)}}
 }
 $('askChips').onclick=e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const o=asks[0];if(!o)return;const id=b.dataset.a;
@@ -1381,7 +1381,7 @@ $('askChips').onclick=e=>{
 };
 $('askBtns').onclick=e=>{
   const b=e.target.closest('button');if(!b||!asks[0])return;
-  if(b.dataset.skip){asks.shift();showAsk();if(!asks.length&&pendingAdvance){pendingAdvance=false;afterVoice(()=>enter(idx+1),800)}return}
+  if(b.dataset.skip){asks.shift();showAsk();if(!asks.length&&!pendingAdvance)$('next').classList.add('ready');if(!asks.length&&pendingAdvance){pendingAdvance=false;afterVoice(()=>enter(idx+1),800)}return}
   if(b.dataset.v){answer(askSel.slice());return}
   answer(asks[0].opts[+b.dataset.o].v);
 };
@@ -1415,7 +1415,8 @@ function nightAsk(s){
   if(k==='infect'&&me&&!G.infectUsed&&G.victim)ask({q:`L'Infect Père des Loups infecte-t-il ${(cardBy(G.victim).p||cardBy(G.victim).n)} ?`,sub:'La victime ne meurt pas et devient Loup-Garou en secret.',opts:[{t:'Oui, il infecte',v:'y',main:1},{t:'Non',v:'n'}],done:v=>{if(v==='y'){G.infect=true;G.infectUsed=true}}});
   if(k==='gml'&&me&&!cards.some(c=>dead[c.id]&&isWolfCard(c)))ask({q:'Quelle seconde victime le Grand Méchant Loup dévore-t-il ?',pick:1,from:c=>nonWolf(c)&&c.id!==G.victim,opts:[NONE],done:v=>{G.gml=v}});
   if(k==='loupblanc'&&me)ask({q:'Le Loup-Garou Blanc dévore-t-il un autre loup ?',pick:1,from:c=>isWolfCard(c)&&c.k!=='loupblanc',opts:[NONE],done:v=>{G.white=v}});
-  if(k==='sorciere'&&me){
+  if(k==='sorciere'&&me)ask({q:'Que fait la Sorcière cette nuit ?',sub:'Elle a le droit de ne rien faire.',center:1,opts:[{t:'Elle ne fait rien',v:'none',main:1},{t:'Elle utilise une potion',v:'act'}],done:v=>{if(v==='act')ozWitch()}});
+function ozWitch(){
     if(!G.healUsed&&G.victim&&!G.infect)ask({q:`La Sorcière sauve-t-elle ${(cardBy(G.victim).p||cardBy(G.victim).n)} avec sa potion de vie ?`,opts:[{t:'Oui, elle le sauve',v:'y',main:1},{t:'Non',v:'n'}],done:v=>{if(v==='y'){G.heal=true;G.healUsed=true;note('Potion de vie utilisée')}}});
     if(!G.poisonUsed)ask({q:'La Sorcière utilise-t-elle sa potion de mort ?',sub:'Touchez la carte du joueur empoisonné, ou Personne.',pick:1,opts:[NONE],done:v=>{if(v){G.poison=v;G.poisonUsed=true;note('Potion de mort sur '+(cardBy(v).p||cardBy(v).n))}}});
     else ask({q:'La Sorcière n\'a plus de potion de mort.',sub:G.healUsed?'Ses deux potions sont utilisées : elle n\'a plus de pouvoir.':'',opts:[{t:'Compris',v:null,main:1}],done:()=>{}});
@@ -1547,12 +1548,12 @@ syncToggles();loadVoices();setTimeout(loadVoices,800);setPlayers(players,false);
 .ozDemoBox a{color:#ffd27a}
 .ozDemoBtn{display:inline-block;margin-top:8px;background:#d62828;color:#fff;border:0;border-radius:10px;padding:12px 22px;font:800 16px Nunito,system-ui,sans-serif;cursor:pointer;text-decoration:none}
 </style>
-<div id="ozDemoBadge">DÉMO · 2 tours</div>
+<div id="ozDemoBadge">DÉMO · 1 tour</div>
 <div class="ozDemoModal" id="ozDemoStart">
  <div class="ozDemoBox">
   <span class="ozDemoTag">DÉMO</span>
   <h2>Oz Loup-Garou</h2>
-  <p>Vous jouez à la <strong>version démo</strong> : la partie s'arrête après <strong>2 tours</strong> (2 nuits et 2 jours).</p>
+  <p>Vous jouez à la <strong>version démo</strong> : la partie s'arrête après <strong>1 tour</strong> (1 nuit et 1 jour).</p>
   <p>La version complète est l'appli Android, actuellement en test.</p>
   <button class="ozDemoBtn" id="ozDemoGo">Commencer la démo</button>
  </div>
@@ -1560,7 +1561,7 @@ syncToggles();loadVoices();setTimeout(loadVoices,800);setPlayers(players,false);
 <div class="ozDemoModal" id="ozDemoEndBox" hidden>
  <div class="ozDemoBox">
   <span class="ozDemoTag">DÉMO TERMINÉE</span>
-  <h2>Fin des 2 tours de démo</h2>
+  <h2>Fin du tour de démo</h2>
   <p>Pour continuer la partie jusqu'au bout, avec toutes les extensions, passez à l'appli Android Oz Loup-Garou.</p>
   <p>Elle est en test gratuit : envoyez votre adresse Gmail à <a href="mailto:ozvitrine+ozloupgarou@gmail.com">ozvitrine+ozloupgarou@gmail.com</a> et nous vous ajoutons aux testeurs.</p>
   <a class="ozDemoBtn" href="../">Découvrir l'appli</a>
