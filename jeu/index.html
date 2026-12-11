@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DÉMO – Oz Loup-Garou – Maître du jeu</title>
+<title>Oz Loup-Garou – Maître du jeu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,9 @@ button,select,input{font:inherit;font-size:16px}
 button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;font-weight:600}
 button:hover{border-color:var(--soft)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
-button.main{background:var(--ember);border-color:var(--ember);color:#1b0d05;font-weight:800;min-width:150px}
+:root{--go:#2fbf71}
+button.main{background:var(--go);border-color:var(--go);color:#04210f;font-weight:800;min-width:150px}
+button.main:disabled{background:var(--bg2);border-color:var(--line);color:var(--soft)}
 button.ghost{background:transparent}
 button:disabled{opacity:.4;cursor:not-allowed}
 .timeline{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:18px;max-width:760px}
@@ -51,7 +53,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .role svg{flex:none;width:38px;height:38px}
 .role b{display:block;line-height:1.2}
 .role small{color:var(--soft);font-size:13px;line-height:1.3;display:block}
-.role .r{margin-left:auto;display:flex;align-items:center;gap:6px}
+.role{display:grid;grid-template-columns:40px minmax(0,1fr) auto}.role>div:nth-child(2){min-width:0;overflow-wrap:anywhere}.role .r{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:none}.role .r button{width:32px;height:32px;min-width:32px;padding:0;font-size:18px}.role .r b{min-width:18px;text-align:center}
 .num{width:64px;min-height:44px;padding:0 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-align:right}
 .sw{appearance:none;width:48px;height:28px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--soft);transition:.2s}
@@ -105,8 +107,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 button.ext{border-radius:16px;text-align:left;padding:12px 14px;display:block;height:auto;background:var(--bg)}
 button.ext b{display:block;font-size:16px}
 button.ext small{display:block;color:var(--soft);font-weight:400;font-size:13px;line-height:1.35;margin-top:2px}
-button.ext.on{border-color:var(--ember);box-shadow:inset 0 0 0 1px var(--ember)}
-button.ext.on b{color:var(--ember)}
+button.ext.on{border-color:var(--go);box-shadow:inset 0 0 0 1px var(--go)}
+button.ext.on b{color:var(--go)}
 h3.grp{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;font-size:24px;margin:22px 0 10px}
 .board{width:min(100%,900px);margin:26px auto 0;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:18px 18px 14px}
 .board.hot{box-shadow:0 0 0 2px var(--ember)}
@@ -129,12 +131,12 @@ input[type=range]{accent-color:var(--ember);width:45%;min-height:44px}
 .tadj{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 .tadj button{min-height:40px;padding:0 14px;font-size:15px}
 .stepico{display:flex;justify-content:center;margin-top:12px;min-height:60px}
-.ask{width:min(100%,820px);margin:18px auto 0;text-align:left;background:var(--bg2);border:2px solid var(--ember);border-radius:20px;padding:16px 18px}
+.ask{width:min(100%,820px);margin:18px auto 0;text-align:left;background:var(--bg2);border:2px solid var(--go);box-shadow:0 0 0 4px rgba(47,191,113,.15);border-radius:20px;padding:16px 18px}
 .ask.flash{animation:fl .5s 2}
-@keyframes fl{50%{box-shadow:0 0 0 6px rgba(255,122,61,.45)}}
+@keyframes fl{50%{box-shadow:0 0 0 8px rgba(47,191,113,.5)}}
 .ask .q{margin:0 0 10px;font-weight:800;font-size:18px}
 .ask .sub{margin:-6px 0 10px;color:var(--soft);font-size:14px}
-.chip.sel{border-color:var(--ember);background:rgba(255,122,61,.18)}
+.chip.sel{border-color:var(--go);background:rgba(47,191,113,.18)}
 .chip svg{flex:none}
 .askb{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .journal{margin:10px 0 0;padding:0;list-style:none;color:var(--soft);font-size:14px;max-height:150px;overflow:auto}
@@ -153,6 +155,25 @@ input[type=range]{accent-color:var(--ember);width:45%;min-height:44px}
 .deal .who{font-size:clamp(30px,8vw,46px);font-weight:800;color:#ffd27a}
 .ok{color:#6fdc9a;font-weight:800}
 .chip small.r{color:var(--soft);font-weight:600;text-decoration:none}
+
+/* ---- Premium & publicité ---- */
+.opt.locked{opacity:.55}
+.opt.locked::after{content:'★ Premium';font-size:11px;font-weight:800;color:var(--day);border:1px solid var(--day);border-radius:999px;padding:1px 8px;white-space:nowrap}
+button.ext.lock small::after{content:' — ★ Premium';color:var(--day);font-weight:700}
+#premBtn{color:var(--day);border-color:var(--day)}
+#premBtn.on{background:var(--day);color:#1a1a1a}
+.ozov{position:fixed;inset:0;z-index:70;background:rgba(5,7,13,.94);display:grid;place-items:center;padding:18px;overflow:auto}
+.ozov>.box{max-width:460px;width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:22px 20px;text-align:center}
+.ozov h2{margin:4px 0 6px;font-size:24px}
+.ozov ul{text-align:left;margin:12px 0 16px;padding-left:20px;line-height:1.7}
+.ozov .price{font-size:30px;font-weight:900;color:var(--day);margin:4px 0}
+.ozov .col{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.ozov .col button{width:100%}
+.ozov .tag2{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.ozov .test{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:16px;padding:10px;border:1px dashed var(--day);border-radius:12px;font-size:14px;color:var(--day)}
+.ozov .test input{width:22px;height:22px}
+.ozov .moon{font-size:56px;line-height:1;margin:6px 0}
+#adCount{font-variant-numeric:tabular-nums}
 .cover{position:fixed;inset:0;z-index:60;background:#05070d;display:grid;place-items:center;text-align:center;color:#a9b3cc;padding:24px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .cover p{margin:10px 0 0;font-size:16px}
 .dim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5);pointer-events:none;transition:opacity .8s;opacity:0}
@@ -222,6 +243,25 @@ input[type=range]{accent-color:var(--ember);width:45%;min-height:44px}
 button.ready{background:#2fbf71;border-color:#2fbf71;color:#04210f;font-weight:800;animation:readyP 1.6s ease-in-out infinite}
 @keyframes readyP{50%{box-shadow:0 0 0 8px rgba(47,191,113,.25)}}
 @media(prefers-reduced-motion:reduce){button.ready{animation:none}}
+body.focus header,body.focus footer,body.focus #tl,body.focus #board,body.focus #tadj,body.focus #winsBar{display:none!important}
+body.focus #game{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 16px 120px}
+body.focus .sky{width:min(52vw,240px)}
+body.focus .step{font-size:clamp(34px,8vw,56px)}
+body.focus .say{font-size:clamp(18px,4.4vw,22px);color:var(--ink);max-width:34ch}
+body.focus #stepIcon svg{width:84px;height:84px}
+body.focus #game>.ctrl:not(#tieBox):not(#winsBar){position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);justify-content:center}
+body.focus #game>.ctrl #next{min-width:min(60vw,320px);min-height:58px;font-size:20px}
+.fbar{display:none}
+body.focus .fbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:31;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;background:linear-gradient(var(--bg) 60%,transparent)}
+.fbar b{font-size:14px;color:var(--soft);font-weight:700}
+.fbar .r{display:flex;gap:8px}.fbar button{min-height:40px;padding:0 14px;font-size:14px}
+body.focus #game .stepcard{animation:fIn .45s ease-out}
+@keyframes fIn{from{opacity:0;transform:translateY(16px)}}
+.present{width:min(100%,900px);margin:18px auto 0;text-align:left}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.pcard{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.pcard b{display:block;font-size:17px}.pcard small{display:block;font-size:12px;font-weight:800;margin:1px 0 4px}.pcard span{color:var(--soft);font-size:14px;line-height:1.4}
+.pcard.on{border-color:var(--go);box-shadow:0 0 0 2px rgba(47,191,113,.25)}
 footer{padding:22px max(5vw,16px);color:var(--soft);font-size:13px;text-align:center}
 footer a{color:var(--moon)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -262,6 +302,9 @@ footer a{color:var(--moon)}
 <header>
   <div><h1>Loup-Garou · le meneur</h1><small>Rythme les nuits et les jours de Thiercelieux, à voix haute.</small></div>
   <div class="ctrl" style="margin:0">
+    <select id="langSel" data-notr aria-label="Langue / Language" style="min-height:44px;border-radius:999px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);padding:0 12px"><option value="fr">Français</option><option value="en">English</option></select>
+    <button class="ghost" id="premBtn">★ Premium</button>
+    <button class="ghost" id="focusBtn" hidden>Un écran par action</button>
     <button class="ghost" id="hideBtn" hidden>Masquer l'écran</button>
     <button class="ghost" id="newGame" hidden>Nouvelle partie</button>
     <button class="ghost" id="mute" aria-pressed="false">Voix : activée</button>
@@ -325,17 +368,19 @@ footer a{color:var(--moon)}
         <label class="dur">Loups-Garous <input type="number" id="tWolves" min="10" max="300" step="5" value="45" data-def="45"></label>
         <label class="dur">Réveil du village <input type="number" id="tWake" min="5" max="300" step="5" value="25" data-def="25"></label>
         <label class="dur">Élection du Maire <input type="number" id="tElect" min="30" max="900" step="15" value="120" data-def="120"></label>
-        <label class="dur">Débat <input type="number" id="tDebate" min="30" max="1800" step="15" value="180" data-def="180"></label>
-        <label class="dur">Vote <input type="number" id="tVote" min="10" max="300" step="5" value="30" data-def="30"></label>
+        <label class="dur">Débat <input type="number" id="tDebate" min="30" max="1800" step="15" value="300" data-def="300"></label>
+        <label class="dur">Vote <input type="number" id="tVote" min="10" max="300" step="5" value="60" data-def="60"></label>
         <label class="dur">Résultat <input type="number" id="tResult" min="5" max="300" step="5" value="20" data-def="20"></label>
       </div>
       <div class="opts" style="margin:14px 0 10px">
         <label class="opt">Débat raccourci chaque jour <select id="shrink" data-def="0"><option value="0" selected>Non</option><option value="30">−30 s par jour</option><option value="60">−1 min par jour</option></select></label>
         <label class="opt">Cloche à la tombée de la nuit <select id="nightBell" data-def="3"><option value="0">Aucune</option><option value="1">1 coup</option><option value="3" selected>3 coups</option><option value="6">6 coups</option><option value="12">12 coups (minuit)</option></select></label>
         <label class="opt">Bruitages (loups, attaque, foule) <select id="sfx" data-def="1"><option value="1" selected>Activés</option><option value="0">Désactivés</option></select></label>
+        <label class="opt">Affichage pendant la partie <select id="viewMode" data-def="full"><option value="full" selected>Complet</option><option value="focus">Un écran par action</option></select></label>
         <label class="opt">Rôles à l'écran <select id="roleView" data-def="always"><option value="always" selected>Toujours visibles</option><option value="hold">Cachés (maintenir pour voir)</option></select></label>
         <label class="opt">Écran assombri la nuit <select id="nightDim" data-def="1"><option value="1" selected>Oui</option><option value="0">Non</option></select></label>
         <label class="opt">Vibration à chaque étape <select id="vib" data-def="1"><option value="1" selected>Oui</option><option value="0">Non</option></select></label>
+        <label class="opt">Présenter les rôles en début de partie <select id="presentOn" data-def="1"><option value="1" selected>Oui</option><option value="0">Non</option></select></label>
         <label class="opt">Animation d'ouverture <select id="introOn" data-def="1"><option value="1" selected>Oui</option><option value="0">Non</option></select></label>
         <label class="opt">Ambiance musicale <select id="music" data-def="1"><option value="1" selected>Une ambiance par étape</option><option value="0">Sans musique</option></select></label>
         <label class="opt">Pendant la voix <select id="duckOn" data-def="1"><option value="1" selected>L'ambiance baisse (conseillé)</option><option value="0">L'ambiance reste au même volume</option></select></label>
@@ -357,11 +402,49 @@ footer a{color:var(--moon)}
   </div>
 </section>
 
+
+<div class="ozov" id="premium" hidden><div class="box">
+  <span class="tag2">Oz Loup-Garou</span>
+  <h2>★ Premium</h2>
+  <p class="hint" id="premWhy" style="margin:0"></p>
+  <div class="price" id="premPrice">4,99 €</div>
+  <p class="hint" id="premOnce" style="margin:0">Une seule fois, pour toujours. Pas d'abonnement.</p>
+  <ul>
+    <li>Plus aucune publicité</li>
+    <li>Les extensions : Nouvelle Lune, Le Village, Personnages</li>
+    <li>Ambiance musicale à chaque étape et bruitages</li>
+    <li>Choix des voix du jour et de la nuit</li>
+    <li>Mode « un écran par action »</li>
+    <li>Présentation des rôles en début de partie</li>
+    <li>Reprise d'une partie interrompue</li>
+    <li>Illustrations de victoire</li>
+  </ul>
+  <p class="hint" id="premOwned" hidden style="color:var(--go);font-weight:800">Premium est activé. Merci pour votre soutien !</p>
+  <div class="col">
+    <button class="main" id="premBuy">Passer à Premium</button>
+    <button class="ghost" id="premRestore">Restaurer mes achats</button>
+    <button class="ghost" id="premCoffee">☕ Offrir un café au développeur</button>
+    <button class="ghost" id="premClose">Fermer</button>
+  </div>
+  <p class="hint" id="premMsg" style="margin:10px 0 0"></p>
+  <label class="test" id="testLicRow"><input type="checkbox" id="testLic"> Licence Premium (mode test)</label>
+</div></div>
+<div class="ozov" id="houseAd" hidden><div class="box">
+  <span class="tag2">Publicité</span>
+  <div class="moon">🐺</div>
+  <h2 id="hAdTitle">Jouez sans interruption</h2>
+  <p id="hAdText">Avec Oz Loup-Garou Premium : plus de publicité, les extensions, l'ambiance musicale et les bruitages, pour 4,99 € une seule fois.</p>
+  <div class="col">
+    <button class="ghost" id="hAdPrem">★ Découvrir Premium</button>
+    <button class="main" id="hAdGo" disabled>Continuer dans <span id="adCount">5</span> s</button>
+  </div>
+</div></div>
 <div class="cover" id="cover" hidden><div><svg width="90" height="90" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a9 9 0 1 0 6 14A7.5 7.5 0 0 1 15 3z" fill="#2a3757"/></svg><p>Écran masqué : la partie continue.</p><p>Touchez deux fois pour revenir.</p></div></div>
 <div class="dim" id="dim"></div>
 <div class="deal reveal" id="reveal" hidden><div class="box" id="revealBox"></div></div>
 <div class="deal" id="deal" hidden><div class="box" id="dealBox"></div></div>
 <section class="stage" id="game" aria-live="polite" hidden>
+  <div class="fbar" id="fbar"><b id="fbarInfo"></b><div class="r"><button class="ghost" id="fbarFix">Corriger cette étape</button><button class="ghost" id="fbarHide">Masquer l'écran</button><button class="ghost" id="fbarFull">Vue complète</button></div></div>
   <div class="sky">
     <svg viewBox="0 0 400 400" aria-hidden="true">
       <defs>
@@ -408,6 +491,7 @@ footer a{color:var(--moon)}
   </div>
   <div class="victory" id="victory" hidden></div>
   <div class="recap" id="recap" hidden></div>
+  <div class="present" id="present" hidden><div class="pgrid" id="presentList"></div><div class="ctrl" style="margin-top:14px"><button class="ghost" id="presentSkip">Passer la présentation</button></div></div>
   <div class="ctrl" id="tieBox" hidden><button id="tie">Égalité au vote</button><button id="juge2" hidden>Le Juge bègue demande un second vote</button></div>
   <div class="timeline" id="tl"></div>
   <div class="board" id="board">
@@ -420,7 +504,7 @@ footer a{color:var(--moon)}
     <p class="log" id="log"></p>
     <ul class="journal" id="journal"></ul>
   </div>
-  <div class="ctrl" style="margin-top:26px">
+  <div class="ctrl" id="winsBar" style="margin-top:26px">
     <small style="align-self:center;color:var(--soft)">Fin de partie :</small>
     <span id="wins" class="ctrl" style="margin:0"></span>
   </div>
@@ -431,6 +515,317 @@ footer a{color:var(--moon)}
 <script>
 {
 const $=id=>document.getElementById(id);
+/* ---- Traduction anglaise (FR → EN) ---- */
+const LANG=(()=>{try{return localStorage.getItem('ozlg-lang')||'fr'}catch(e){return 'fr'}})();
+const EN_TERMS=[
+ ['Infect Père des Loups','Accursed Wolf-Father'],['Loup-Garou Blanc','White Werewolf'],['Loups-Garous','Werewolves'],['Loup-Garou','Werewolf'],['Grand Méchant Loup','Big Bad Wolf'],
+ ['Chevalier à l\'épée rouillée','Knight with the Rusty Sword'],['Simples villageois','Villagers'],['Simple villageois','Villager'],['simples villageois','villagers'],['simple villageois','villager'],
+ ['Villageois-Villageois','Villager-Villager'],['Abominable Sectaire','Abominable Sectarian'],['Servante dévouée','Devoted Servant'],['Montreur d\'ours','Bear Tamer'],
+ ['Joueur de flûte','Pied Piper'],['Joueurs charmés','Charmed players'],['Idiot du village','Village Idiot'],['Bouc émissaire','Scapegoat'],['Enfant sauvage','Wild Child'],
+ ['Juge bègue','Stuttering Judge'],['Deux Sœurs','Two Sisters'],['Trois Frères','Three Brothers'],['Petite Fille','Little Girl'],['Chien-Loup','Wolf-Hound'],
+ ['Voyante','Seer'],['Sorcière','Witch'],['Chasseur','Hunter'],['Cupidon','Cupid'],['Voleur','Thief'],['Amoureux','Lovers'],['Salvateur','Guardian'],['Ancien','Elder'],
+ ['Corbeau','Raven'],['Pyromane','Pyromaniac'],['Comédien','Actor'],['Renard','Fox'],['Ange','Angel'],['Maire','Mayor'],['Sœur','Sister'],['Frère','Brother'],
+ ['Villageois','Villager'],['villageois','villagers'],['Thiercelieux','Miller\'s Hollow'],['Joueur ','Player '],['Nuit ','Night '],['Jour ','Day '],['ex-Voleur','ex-Thief'],
+ ['éliminé au vote','voted out'],['dévoré','devoured'],['empoisonné','poisoned'],['mort de chagrin','died of grief'],['abattu par le Chasseur','shot by the Hunter'],['bouc émissaire','scapegoat'],['tué par le Loup Blanc','killed by the White Werewolf'],['contaminé par la rouille','killed by rust'],['désigné par le Maire','chosen by the Mayor'],
+ ['jour ','day '],['nuit ','night '],[' et',' and'],
+ ['Nouvelle Lune','New Moon'],['Le Village','The Village'],['Personnages','Characters'],['Jeu de base','Base game']
+];
+const EN={
+/* en-tête, navigation */
+'Loup-Garou · le meneur':'Werewolf · the game master','Rythme les nuits et les jours de Thiercelieux, à voix haute.':'Paces the nights and days of Miller\'s Hollow, out loud.',
+'Voix : activée':'Voice: on','Voix : coupée':'Voice: off','Nouvelle partie':'New game','Confirmer ?':'Confirm?','Masquer l\'écran':'Hide screen',
+'1 · Joueurs':'1 · Players','2 · Rôles':'2 · Roles','3 · Distribution':'3 · Dealing',
+'Combien de joueurs ?':'How many players?','Comptez les joueurs autour de la table, sans le meneur. Selon la règle, le jeu se joue de 8 à 18 joueurs.':'Count the players around the table, not including the game master. The rules allow 8 to 18 players.',
+'Un joueur de moins':'One player less','Un joueur de plus':'One player more','Choisir les rôles ▶':'Choose roles ▶','◀ Joueurs':'◀ Players','◀ Rôles':'◀ Roles','Voir les cartes ▶':'See the cards ▶',
+'Prénoms, dans l\'ordre de la table':'First names, in seating order',
+'En tournant dans le sens des aiguilles d\'une montre. L\'appli pourra nommer les joueurs et connaître leurs voisins (Montreur d\'ours, Chevalier, Renard). Facultatif.':'Going clockwise. The app can then name the players and know who sits next to whom (Bear Tamer, Knight, Fox). Optional.',
+'Quels rôles distribuer ?':'Which roles to deal?','La règle de base est proposée. Ajoutez une extension d\'un bouton pour débloquer ses personnages, puis cochez ceux que vous voulez.':'The base rules are suggested. Add an expansion with one tap to unlock its characters, then tick the ones you want.',
+'Simplifiée':'Simplified','Découverte':'Discovery','Complète':'Complete',
+'La règle officielle : loups, Voyante et villageois, sans tour de préparation.':'The official rules: werewolves, Seer and villagers, with no setup round.',
+'Quelques rôles spéciaux pour des joueurs débutants.':'A few special roles for beginners.','Tous les rôles de la boîte de base, pour des joueurs expérimentés.':'Every role in the base box, for experienced players.',
+'Rôles :':'Roles:','Extensions':'Expansions','Revenir à la suggestion':'Back to the suggestion',
+'Tableau de répartition selon la règle':'Distribution table from the rules',
+'Loups-Garous, Voyante et villageois de la partie simplifiée : règle officielle. Colonnes Découverte et Complète : chaque rôle spécial remplace un simple villageois. Avec le Voleur, ajoutez 2 cartes villageois au centre.':'Werewolves, Seer and villagers of the simplified game: official rules. Discovery and Complete columns: each special role replaces a villager. With the Thief, add 2 villager cards in the middle.',
+'Joueurs':'Players','Voyante':'Seer','Choisir':'Choose','Appliquer':'Apply',
+'Salvateur, Ancien, Bouc émissaire, Idiot du village, Joueur de flûte.':'Guardian, Elder, Scapegoat, Village Idiot, Pied Piper.',
+'Corbeau et Pyromane. Les bâtiments et métiers ne sont pas gérés par l\'appli.':'Raven and Pyromaniac. Buildings and trades are not handled by the app.',
+'16 personnages : Sœurs, Frères, Renard, Loup Blanc, Chien-Loup, Ange…':'16 characters: Sisters, Brothers, Fox, White Werewolf, Wolf-Hound, Angel…',
+/* descriptions des rôles */
+'1re nuit : peut échanger sa carte (+2 cartes villageois au centre)':'1st night: may swap his card (+2 villager cards in the middle)','1re nuit : désigne deux Amoureux, lui compris s\'il le veut':'1st night: chooses two Lovers, possibly himself',
+'Chaque nuit, découvre le rôle d\'un joueur':'Each night, discovers one player\'s role','Chaque nuit, dévorent un joueur':'Each night, devour one player','Peut espionner les loups ; surprise, elle meurt':'May spy on the werewolves; if caught, she dies',
+'Une potion de guérison, une d\'empoisonnement':'One healing potion, one poison potion','En mourant, élimine un autre joueur':'When dying, eliminates another player','Élu par le village, sa voix compte double (pas de carte)':'Elected by the village, his vote counts double (no card)',
+'Complètent la table':'Fill the table','Chaque nuit, protège un joueur des loups':'Each night, protects one player from the werewolves','Survit à la première attaque des loups':'Survives the first werewolf attack',
+'Éliminé à la place des ex æquo en cas d\'égalité':'Eliminated instead of the tied players','Gracié s\'il est voté, mais perd son droit de vote':'Spared if voted out, but loses his vote','Charme 2 joueurs par nuit ; gagne seul quand tous sont charmés':'Charms 2 players a night; wins alone when all are charmed',
+'Chaque nuit, donne 2 voix de plus à un suspect':'Each night, gives a suspect 2 extra votes','Une fois, incendie un bâtiment (avec les bâtiments du Village)':'Once, sets a building on fire (with The Village buildings)',
+'Chaque nuit, emprunte un pouvoir (+3 cartes au centre)':'Each night, borrows a power (+3 cards in the middle)','Flaire 3 voisins : y a-t-il un loup ?':'Sniffs 3 neighbours: is there a werewolf?','Une fois, déclenche un second vote immédiat':'Once, triggers an immediate second vote',
+'Se reconnaissent la 1re nuit (2 cartes)':'Recognise each other on the 1st night (2 cards)','Se reconnaissent la 1re nuit (3 cartes)':'Recognise each other on the 1st night (3 cards)','Choisit un modèle ; devient loup s\'il meurt':'Chooses a role model; becomes a werewolf if it dies',
+'L\'ours grogne si un loup est son voisin':'The bear growls if a werewolf sits next to him','Dévoré, il contamine le loup à sa gauche':'If devoured, he infects the werewolf to his left','Peut prendre le rôle d\'un joueur éliminé au vote':'May take the role of a player voted out',
+'Gagne seul s\'il est éliminé au premier vote':'Wins alone if voted out at the first vote','Gagne si l\'autre moitié du village est éliminée':'Wins if the other half of the village is eliminated','Simple villageois dont la carte est visible':'Villager whose card is face up',
+'Choisit d\'être villageois ou loup':'Chooses to be villager or werewolf','Une nuit sur deux, tue un loup ; gagne seul':'Every other night, kills a werewolf; wins alone','Une fois, transforme la victime en loup':'Once, turns the victim into a werewolf','Dévore une 2e victime tant qu\'aucun loup n\'est mort':'Devours a 2nd victim while no werewolf has died',
+/* distribution */
+'Préparez les cartes':'Prepare the cards','Les rôles en jeu':'The roles in play','Comment distribuer les rôles ?':'How to deal the roles?',
+'Sur le téléphone':'On the phone','Avec les cartes du jeu':'With the game cards','Rôles anonymes':'Anonymous roles',
+'Tirage au sort. Chaque joueur découvre son rôle en secret, à tour de rôle. Pas besoin des cartes.':'Random draw. Each player discovers their role in secret, one after the other. No cards needed.',
+'Vous distribuez les cartes, puis chaque joueur vous montre discrètement la sienne.':'You deal the cards, then each player discreetly shows you theirs.',
+'Sans prénoms ni rôles notés : l\'appli parle de « Loup-Garou 1 », « Villageois 2 »…':'No names or roles recorded: the app says "Werewolf 1", "Villager 2"…',
+'Tirer au sort et distribuer':'Draw and deal','Refaire le tirage':'Draw again','Choisir…':'Choose…',
+'Distribuez les cartes, puis faites le tour de la table : touchez le rôle de chaque joueur.':'Deal the cards, then go round the table: tap each player\'s role.',
+'Tous les rôles sont notés.':'All roles are recorded.','Les cartes sont distribuées et chacun a regardé la sienne':'The cards are dealt and everyone has looked at theirs',
+'Commencer la partie':'Start the game','Passez le téléphone à':'Pass the phone to','Personne d\'autre ne doit regarder l\'écran.':'Nobody else should look at the screen.',
+'Annuler la distribution':'Cancel dealing','J\'ai vu, cacher mon rôle':'Got it, hide my role','Tout le monde a son rôle':'Everyone has a role','Rendez le téléphone au meneur.':'Give the phone back to the game master.','C\'est fait':'Done',
+'Tu n\'as pas de pouvoir : observe, débats et démasque les Loups-Garous.':'You have no power: watch, debate and unmask the Werewolves.','Chaque nuit, avec les autres loups, tu dévores un villageois. Le jour, fais-toi passer pour un innocent.':'Each night, with the other werewolves, you devour a villager. By day, pretend to be innocent.',
+'Le Maire sera élu par le village.':'The Mayor will be elected by the village.','Les 2 cartes en trop restent au centre pour le Voleur.':'The 2 extra cards stay in the middle for the Thief.','Posez aussi 3 cartes de rôles villageois, face visible, au centre pour le Comédien.':'Also place 3 villager role cards face up in the middle for the Actor.',
+/* réglages */
+'Réglages du rythme et de l\'ambiance':'Pace and atmosphere settings','Chronomètre':'Timer','Activé':'On','Désactivé (le meneur avance seul)':'Off (the game master moves on)','Enchaînement':'Moving on',
+'Automatique à la fin du chrono':'Automatic when the timer ends','J\'appuie sur Suivant':'I press Next','Durées en secondes :':'Durations in seconds:',
+'Endormissement':'Falling asleep','Chaque rôle la nuit':'Each role at night','Réveil du village':'Village wakes up','Élection du Maire':'Mayor election','Débat':'Debate','Vote':'Vote','Résultat':'Result',
+'Débat raccourci chaque jour':'Shorter debate each day','Non':'No','Oui':'Yes','−30 s par jour':'−30 s per day','−1 min par jour':'−1 min per day',
+'Ambiance musicale':'Background music','Une ambiance par étape':'One mood per step','Sans musique':'No music','Volume de l\'ambiance':'Music volume','Pendant la voix':'While the voice speaks',
+'L\'ambiance baisse (conseillé)':'Music goes down (recommended)','L\'ambiance reste au même volume':'Music stays at the same volume','Bruitages (loups, attaque, foule)':'Sound effects (wolves, attack, crowd)','Activés':'On','Désactivés':'Off',
+'Cloche à la tombée de la nuit':'Bell at nightfall','Aucune':'None','1 coup':'1 stroke','3 coups':'3 strokes','6 coups':'6 strokes','12 coups (minuit)':'12 strokes (midnight)',
+'Animation d\'ouverture':'Opening animation','Voix du jour':'Day voice','Voix de la nuit':'Night voice','Automatique':'Automatic','Comme le jour':'Same as day','Ton de la voix':'Voice pitch',
+'Grave':'Deep','Posé':'Calm','Normal':'Normal','Aigu':'High','Vitesse de la voix':'Voice speed','Lente':'Slow','Posée':'Steady','Normale':'Normal',
+'Rôles éliminés, la nuit':'Eliminated roles at night','Les appeler quand même':'Call them anyway','Ne plus les appeler':'Stop calling them',
+'Victoire des loups':'Werewolf victory','Quand tous les villageois sont morts (règle)':'When all villagers are dead (rules)','Dès que les loups sont aussi nombreux (variante)':'As soon as werewolves are as many (variant)',
+'Jour 1':'Day 1','Jour 2':'Day 2','Jour 3':'Day 3','Rôles à l\'écran':'Roles on screen','Toujours visibles':'Always visible','Cachés (maintenir pour voir)':'Hidden (hold to see)',
+'Écran assombri la nuit':'Dimmed screen at night','Vibration à chaque étape':'Vibrate at each step','Écouter la voix du jour':'Hear the day voice','Écouter la voix de la nuit':'Hear the night voice',
+'Recherche des voix…':'Looking for voices…','Aucune voix trouvée sur cet appareil.':'No voice found on this device.','Réinitialiser les réglages':'Reset settings','Réglages réinitialisés':'Settings reset',
+'Affichage pendant la partie':'Display during the game','Complet':'Full','Un écran par action':'One screen per action','Langue':'Language',
+/* écran de jeu */
+'Avant la partie':'Before the game','Distribuez les cartes':'Deal the cards','Le village est prêt':'The village is ready','Lancez la première nuit quand tout le monde est installé.':'Start the first night when everyone is settled.',
+'Tout est prêt. Lancez la première nuit quand le village est installé.':'All set. Start the first night when the village is settled.',
+'Lancer la nuit':'Start the night','Lancer le jour 0':'Start day 0','Pause':'Pause','Reprendre':'Resume','Suivant ▶':'Next ▶','Suivant (après la voix)':'Next (after the voice)',
+'−30 s':'−30 s','+30 s':'+30 s','Relancer le chrono':'Restart timer','Chrono : activé':'Timer: on','Chrono : désactivé':'Timer: off','Musique : activée':'Music: on','Musique : coupée':'Music: off',
+'Corriger cette étape':'Fix this step','Égalité au vote':'Tied vote','Le Juge bègue demande un second vote':'The Stuttering Judge asks for a second vote',
+'Fin de partie :':'End of game:','Fin de partie':'End of game','Rôles en jeu':'Roles in play','Corriger l\'état des joueurs':'Fix players\' status','Terminer les corrections':'Finish corrections','Maintenir pour voir les rôles':'Hold to see the roles',
+'L\'état des joueurs suit les réponses aux questions. Pour une erreur, utilisez « Corriger cette étape » ou « Corriger l\'état des joueurs ».':'Players\' status follows the answers to the questions. For a mistake, use "Fix this step" or "Fix players\' status".',
+'Correction manuelle : touchez un joueur pour le marquer mort ou vivant, puis « Terminer les corrections ».':'Manual correction: tap a player to mark them dead or alive, then "Finish corrections".',
+'Correction manuelle : touchez un joueur pour le marquer mort ou vivant.':'Manual correction: tap a player to mark them dead or alive.',
+'Personne n\'est encore éliminé.':'Nobody has been eliminated yet.','nuit':'night','jour':'day','prêt':'ready','terminé':'over','sans chrono':'no timer','écoute…':'listening…','à vous':'your turn','fin':'end',
+'Passer':'Skip','Valider':'Confirm','Personne':'Nobody','Égalité':'Tie','Compris':'Understood','Fait':'Done','C\'est montré':'Shown','Cacher':'Hide',
+'Une partie est en cours':'A game is in progress','Reprendre la partie':'Resume the game','Abandonner':'Abandon',
+'Écran masqué : la partie continue.':'Screen hidden: the game goes on.','Touchez deux fois pour revenir.':'Tap twice to come back.',
+'Tournez l\'écran vers':'Turn the screen towards','Les autres joueurs gardent les yeux fermés.':'The other players keep their eyes closed.','Montrer la carte':'Show the card','Montrer la réponse':'Show the answer','Montrer les cartes':'Show the cards',
+'Les deux cartes du centre :':'The two cards in the middle:','Oui, au moins un Loup-Garou !':'Yes, at least one Werewolf!','Aucun Loup-Garou':'No Werewolf','Tu perds ton flair.':'You lose your sense of smell.','(infecté)':'(infected)','Ce joueur':'This player',
+'Qui était qui ?':'Who was who?','Rejouer avec les mêmes joueurs':'Play again with the same players','gagnant':'winner','en vie':'alive','(rôle repris par la Servante)':'(role taken by the Servant)',
+'Passer':'Skip','Le meneur de Thiercelieux':'The game master of Miller\'s Hollow','Une application':'An app by',
+/* étapes */
+'Le village s\'endort':'The village falls asleep','Le village se réveille':'The village wakes up','Le village se réunit':'The village gathers','Nouveau vote':'New vote','Résultat final':'Final result',
+'Second vote du Juge':'Judge\'s second vote','Résultat du second vote':'Second vote result','Bouc émissaire':'Scapegoat',
+'Quand tout le monde a les yeux fermés, appuyez sur Suivant.':'When everyone has their eyes closed, press Next.',
+/* narration */
+'La nuit tombe sur Thiercelieux. Tout le village s\'endort. Fermez les yeux.':'Night falls on Miller\'s Hollow. The whole village falls asleep. Close your eyes.',
+'Voleur, réveille-toi. Regarde les deux cartes du centre. Tu peux échanger ta carte avec l\'une d\'elles. Si ce sont deux Loups-Garous, tu dois en prendre un.':'Thief, wake up. Look at the two cards in the middle. You may swap your card with one of them. If both are Werewolves, you must take one.',
+'Voleur, rendors-toi.':'Thief, go back to sleep.',
+'Cupidon, réveille-toi. Désigne les deux joueurs qui seront amoureux. Tu peux te désigner toi-même.':'Cupid, wake up. Point to the two players who will fall in love. You may choose yourself.','Cupidon, rendors-toi.':'Cupid, go back to sleep.',
+'Je vais toucher les deux Amoureux dans le dos. Amoureux, réveillez-vous et reconnaissez-vous, sans montrer vos cartes.':'I will tap the two Lovers on the back. Lovers, wake up and recognise each other, without showing your cards.','Amoureux, rendormez-vous.':'Lovers, go back to sleep.',
+'Voyante, réveille-toi. Désigne le joueur dont tu veux connaître la carte.':'Seer, wake up. Point to the player whose card you want to see.','Voyante, rendors-toi.':'Seer, go back to sleep.',
+'Loups-Garous, réveillez-vous. Mettez-vous d\'accord en silence sur votre victime.':'Werewolves, wake up. Silently agree on your victim.',
+'Loups-Garous, réveillez-vous, vous tous, y compris ceux qui ont rejoint la meute. Mettez-vous d\'accord en silence sur votre victime.':'Werewolves, wake up, all of you, including those who joined the pack. Silently agree on your victim.',
+'Loups-Garous, rendormez-vous.':'Werewolves, go back to sleep.',
+'Sorcière, réveille-toi. Voici la victime des Loups-Garous. Pouce levé pour la sauver avec ta potion de guérison, pouce baissé pour empoisonner quelqu\'un.':'Witch, wake up. Here is the Werewolves\' victim. Thumb up to save them with your healing potion, thumb down to poison someone.','Sorcière, rendors-toi.':'Witch, go back to sleep.',
+'Salvateur, réveille-toi. Désigne le joueur que tu veux protéger cette nuit. Pas deux fois de suite le même.':'Guardian, wake up. Point to the player you want to protect tonight. Never the same one twice in a row.','Salvateur, rendors-toi.':'Guardian, go back to sleep.',
+'Joueur de flûte, réveille-toi. Désigne les deux joueurs que tu veux charmer.':'Pied Piper, wake up. Point to the two players you want to charm.','Joueur de flûte, rendors-toi.':'Pied Piper, go back to sleep.',
+'Je vais toucher les joueurs charmés. Joueurs charmés, réveillez-vous et reconnaissez-vous.':'I will tap the charmed players. Charmed players, wake up and recognise each other.','Joueurs charmés, rendormez-vous.':'Charmed players, go back to sleep.',
+'Corbeau, réveille-toi. Désigne le joueur qui aura deux voix de plus au prochain vote.':'Raven, wake up. Point to the player who will get two extra votes at the next vote.','Corbeau, rendors-toi.':'Raven, go back to sleep.',
+'Pyromane, réveille-toi. Veux-tu incendier un bâtiment cette nuit ?':'Pyromaniac, wake up. Do you want to set a building on fire tonight?','Pyromane, rendors-toi.':'Pyromaniac, go back to sleep.',
+'Comédien, réveille-toi. Choisis l\'une des cartes du centre : tu auras son pouvoir jusqu\'à la prochaine nuit.':'Actor, wake up. Choose one of the cards in the middle: you will have its power until next night.','Comédien, rendors-toi.':'Actor, go back to sleep.',
+'Renard, réveille-toi. Désigne un joueur : je te dirai s\'il y a au moins un Loup-Garou parmi lui et ses deux voisins.':'Fox, wake up. Point to a player: I will tell you if there is at least one Werewolf among them and their two neighbours.','Renard, rendors-toi.':'Fox, go back to sleep.',
+'Juge bègue, réveille-toi. Montre-moi le signe que tu feras pour demander un second vote.':'Stuttering Judge, wake up. Show me the sign you will make to ask for a second vote.','Juge bègue, rendors-toi.':'Stuttering Judge, go back to sleep.',
+'Les deux Sœurs, réveillez-vous et reconnaissez-vous.':'Two Sisters, wake up and recognise each other.','Les deux Sœurs, rendormez-vous.':'Two Sisters, go back to sleep.',
+'Les trois Frères, réveillez-vous et reconnaissez-vous.':'Three Brothers, wake up and recognise each other.','Les trois Frères, rendormez-vous.':'Three Brothers, go back to sleep.',
+'Enfant sauvage, réveille-toi. Désigne ton modèle.':'Wild Child, wake up. Point to your role model.','Enfant sauvage, rendors-toi.':'Wild Child, go back to sleep.',
+'Montreur d\'ours, lève la main pour que je te connaisse.':'Bear Tamer, raise your hand so I know who you are.','Montreur d\'ours, rendors-toi.':'Bear Tamer, go back to sleep.',
+'Chien-Loup, réveille-toi. Choisis ton camp : pouce levé, tu rejoins les Loups-Garous ; pouce baissé, tu restes villageois.':'Wolf-Hound, wake up. Choose your side: thumb up, you join the Werewolves; thumb down, you stay a villager.','Chien-Loup, rendors-toi.':'Wolf-Hound, go back to sleep.',
+'Loup-Garou Blanc, réveille-toi. Veux-tu dévorer un autre Loup-Garou ?':'White Werewolf, wake up. Do you want to devour another Werewolf?','Loup-Garou Blanc, rendors-toi.':'White Werewolf, go back to sleep.',
+'Infect Père des Loups, réveille-toi. Veux-tu infecter la victime des Loups-Garous ? Tu ne peux le faire qu\'une fois.':'Accursed Wolf-Father, wake up. Do you want to infect the Werewolves\' victim? You can only do it once.','Infect Père des Loups, rendors-toi.':'Accursed Wolf-Father, go back to sleep.',
+'Grand Méchant Loup, réveille-toi. Si aucun Loup-Garou n\'a été éliminé, tu peux dévorer une seconde victime.':'Big Bad Wolf, wake up. If no Werewolf has been eliminated, you may devour a second victim.','Grand Méchant Loup, rendors-toi.':'Big Bad Wolf, go back to sleep.',
+'Le jour se lève sur Thiercelieux. Tout le village se réveille…':'Day breaks over Miller\'s Hollow. The whole village wakes up…',
+'Le jour se lève. Tout le village se réveille… Meneur, annonce les victimes de la nuit : elles révèlent leur carte et sont éliminées.':'Day breaks. The whole village wakes up… Game master, announce the night\'s victims: they reveal their card and are eliminated.',
+'Miracle : personne n\'est mort cette nuit.':'Miracle: nobody died tonight.','L\'Ancien survit à sa première attaque.':'The Elder survives his first attack.',
+'Si le Chevalier a été dévoré, le loup à sa gauche mourra la nuit prochaine.':'If the Knight was devoured, the werewolf to his left will die next night.','Si le Chasseur est mort, il élimine un joueur.':'If the Hunter is dead, he eliminates a player.',
+'Si un Amoureux est mort, l\'autre meurt de chagrin.':'If a Lover is dead, the other dies of grief.','Si le Maire est mort, il désigne son successeur.':'If the Mayor is dead, he chooses his successor.',
+'Puis le Montreur d\'ours : meneur, grogne si un Loup-Garou est assis à côté de lui.':'Then the Bear Tamer: game master, growl if a Werewolf sits next to him.',
+'Le Montreur d\'ours se promène avec son ours…':'The Bear Tamer walks his bear…','et l\'ours grogne !':'and the bear growls!','l\'ours reste silencieux.':'the bear stays silent.',
+'Le Corbeau a désigné un joueur : il aura deux voix de plus au vote.':'The Raven has chosen a player: they will get two extra votes.',
+'Le village élit son Maire. Les candidats se présentent, puis chacun vote. La majorité l\'emporte. La voix du Maire comptera double.':'The village elects its Mayor. Candidates introduce themselves, then everyone votes. The majority wins. The Mayor\'s vote will count double.',
+'Avant la première nuit, le village se réunit déjà. Qui vous semble suspect ?':'Before the first night, the village already gathers. Who seems suspicious?','Le village débat. Qui sont les Loups-Garous ?':'The village debates. Who are the Werewolves?',
+'Le joueur désigné par le Corbeau a déjà deux voix contre lui.':'The player chosen by the Raven already has two votes against them.',
+'Il est temps de voter. Au signal, chacun désigne du doigt un suspect. Trois, deux, un : votez !':'Time to vote. On the signal, everyone points at a suspect. Three, two, one: vote!',
+'Il est temps de voter. Au signal, chacun désigne du doigt un suspect, la voix du Maire compte double. Trois, deux, un : votez !':'Time to vote. On the signal, everyone points at a suspect, the Mayor\'s vote counts double. Three, two, one: vote!',
+'Servante dévouée, si tu veux prendre le rôle du joueur éliminé, révèle-toi maintenant.':'Devoted Servant, if you want to take the eliminated player\'s role, reveal yourself now.',
+'Le joueur qui a le plus de voix est éliminé et révèle sa carte. Il ne peut plus parler.':'The player with the most votes is eliminated and reveals their card. They may no longer speak.',
+'Si c\'est l\'Idiot du village, il est gracié mais ne votera plus.':'If it is the Village Idiot, he is spared but will no longer vote.','Si c\'est l\'Ange, il a gagné !':'If it is the Angel, he has won!','Chasseur, si c\'est toi, tu élimines un joueur.':'Hunter, if it is you, you eliminate a player.',
+'L\'Ange est parmi vous : la partie commence par un débat et un vote, avant la première nuit.':'The Angel is among you: the game starts with a debate and a vote, before the first night.',
+'Le joueur désigné est éliminé et révèle sa carte. S\'il y a encore égalité, personne n\'est éliminé aujourd\'hui.':'The chosen player is eliminated and reveals their card. If it is still a tie, nobody is eliminated today.',
+'Le joueur désigné est éliminé et révèle sa carte.':'The chosen player is eliminated and reveals their card.',
+'Le Juge bègue a fait son signe : second vote immédiat, sans débat. Trois, deux, un : votez !':'The Stuttering Judge has made his sign: immediate second vote, no debate. Three, two, one: vote!',
+'Égalité ! Le Bouc émissaire est éliminé à la place des ex æquo. Il désigne qui pourra voter demain.':'Tie! The Scapegoat is eliminated instead of the tied players. He decides who may vote tomorrow.',
+'Égalité ! Un nouveau vote a lieu entre les ex æquo.':'Tie! A new vote is held between the tied players.','Le village n\'a éliminé personne aujourd\'hui.':'The village eliminated nobody today.',
+'Surprise : c\'est l\'Idiot du village ! Le village l\'épargne, mais il ne votera plus.':'Surprise: it is the Village Idiot! The village spares him, but he will no longer vote.',
+'Le Chasseur rend son dernier souffle sans tirer.':'The Hunter breathes his last without shooting.','Avant de mourir, le Maire désigne son successeur.':'Before dying, the Mayor chooses his successor.',
+'Le village a choisi son Maire. Sa voix comptera double.':'The village has chosen its Mayor. His vote will count double.','Plus que trente secondes.':'Thirty seconds left.','La partie reprend.':'The game resumes.',
+'Le jour se lève sur Thiercelieux. Le village se réveille.':'Day breaks over Miller\'s Hollow. The village wakes up.','La nuit tombe. Loups-Garous, réveillez-vous.':'Night falls. Werewolves, wake up.',
+/* questions */
+'Qui sont les deux Amoureux ?':'Who are the two Lovers?','Touchez les deux cartes, puis Valider.':'Tap both cards, then Confirm.','Qui le Salvateur protège-t-il ?':'Whom does the Guardian protect?',
+'Il ne peut pas protéger deux nuits de suite le même joueur.':'He cannot protect the same player two nights in a row.','Qui les Loups-Garous dévorent-ils ?':'Whom do the Werewolves devour?',
+'La victime ne meurt pas et devient Loup-Garou en secret.':'The victim does not die and secretly becomes a Werewolf.','Oui, il infecte':'Yes, he infects','Quelle seconde victime le Grand Méchant Loup dévore-t-il ?':'Which second victim does the Big Bad Wolf devour?',
+'Le Loup-Garou Blanc dévore-t-il un autre loup ?':'Does the White Werewolf devour another werewolf?','Oui, elle le sauve':'Yes, she saves them','La Sorcière utilise-t-elle sa potion de mort ?':'Does the Witch use her poison potion?',
+'Touchez la carte du joueur empoisonné, ou Personne.':'Tap the poisoned player\'s card, or Nobody.','La Sorcière n\'a plus de potion de mort.':'The Witch has no poison potion left.','Ses deux potions sont utilisées : elle n\'a plus de pouvoir.':'Both her potions are used: she has no power left.',
+'Quels deux joueurs le Joueur de flûte charme-t-il ?':'Which two players does the Pied Piper charm?','Qui l\'Enfant sauvage choisit-il comme modèle ?':'Whom does the Wild Child choose as role model?','Quel camp le Chien-Loup choisit-il ?':'Which side does the Wolf-Hound choose?',
+'Les Loups-Garous':'The Werewolves','Le village':'The village','Quel joueur le Corbeau désigne-t-il ?':'Which player does the Raven choose?','Ce joueur aura deux voix de plus au prochain vote.':'This player will get two extra votes at the next vote.',
+'Quel joueur la Voyante sonde-t-elle ?':'Which player does the Seer look at?','Touchez le joueur : l\'appli montrera sa carte à la Voyante.':'Tap the player: the app will show their card to the Seer.',
+'Quel joueur le Renard flaire-t-il ?':'Which player does the Fox sniff?','L\'appli vérifie ce joueur et ses deux voisins, puis montre la réponse au Renard.':'The app checks this player and their two neighbours, then shows the answer to the Fox.',
+'Montrer les deux cartes du centre au Voleur ?':'Show the two middle cards to the Thief?','Le Voleur échange-t-il sa carte ?':'Does the Thief swap his card?','Les deux cartes du centre sont des Simples villageois.':'The two middle cards are Villagers.',
+'Non, il garde sa carte':'No, he keeps his card','Oui, il devient Simple villageois':'Yes, he becomes a Villager',
+'Qui le village a-t-il élu Maire ?':'Whom did the village elect as Mayor?','Qui le village a-t-il éliminé ?':'Whom did the village eliminate?','Touchez la carte révélée, ou indiquez une égalité.':'Tap the revealed card, or mark a tie.',
+'Égalité : qui le Maire désigne-t-il ?':'Tie: whom does the Mayor choose?','Le Chasseur meurt : sur qui tire-t-il ?':'The Hunter dies: whom does he shoot?','Touchez la carte du joueur visé.':'Tap the targeted player\'s card.',
+'Le Maire meurt : à qui transmet-il son écharpe ?':'The Mayor dies: to whom does he hand his sash?','Le Loup-Garou à gauche du Chevalier meurt de la rouille : lequel ?':'The Werewolf to the Knight\'s left dies of rust: which one?',
+'Oui, elle se révèle':'Yes, she reveals herself','Elle reprend la carte du condamné sans la montrer.':'She takes the condemned player\'s card without showing it.','Oui, terminer':'Yes, end it','Continuer':'Continue',
+/* victoires */
+'Le village gagne':'The village wins','Les loups gagnent':'The werewolves win','Les Amoureux gagnent':'The Lovers win','Le Loup Blanc gagne':'The White Werewolf wins','Le Joueur de flûte gagne':'The Pied Piper wins','L\'Ange gagne':'The Angel wins','Le Sectaire gagne':'The Sectarian wins',
+'Le dernier Loup-Garou est éliminé. Le village de Thiercelieux a gagné !':'The last Werewolf is eliminated. The village of Miller\'s Hollow has won!','Le dernier villageois a été dévoré. Les Loups-Garous ont gagné !':'The last villager has been devoured. The Werewolves have won!',
+'Les Amoureux sont les derniers survivants. L\'amour a triomphé !':'The Lovers are the last survivors. Love has triumphed!','Le Loup-Garou Blanc est le dernier survivant. Il a gagné seul !':'The White Werewolf is the last survivor. He has won alone!',
+'Tous les joueurs vivants sont charmés. Le Joueur de flûte a gagné !':'All living players are charmed. The Pied Piper has won!','L\'Ange a été éliminé au premier vote. Il a gagné !':'The Angel was voted out at the first vote. He has won!',
+'Tous les membres de l\'autre groupe sont éliminés. L\'Abominable Sectaire a gagné !':'All members of the other group are eliminated. The Abominable Sectarian has won!',
+'Le soleil se lève sur un village libéré des loups.':'The sun rises over a village freed from the werewolves.','La lune rouge veille sur un village vidé de ses habitants.':'The red moon watches over an empty village.',
+'Seuls au monde, les Amoureux ont survécu à tout.':'Alone in the world, the Lovers survived everything.','Le Loup-Garou Blanc hurle seul sur la montagne.':'The White Werewolf howls alone on the mountain.',
+'Le village tout entier suit la mélodie du Joueur de flûte.':'The whole village follows the Pied Piper\'s tune.','Éliminé dès le premier vote, l\'Ange s\'élève triomphant.':'Voted out at the very first vote, the Angel rises in triumph.','La secte a eu raison de l\'autre moitié du village.':'The sect got the better of the other half of the village.',
+'Plus aucun loup en vie : le village a gagné ?':'No werewolf left alive: has the village won?','Les loups sont aussi nombreux que les autres joueurs : ils ont sans doute gagné.':'The werewolves are as many as the other players: they have probably won.',
+/* causes */
+'dévoré':'devoured','empoisonné':'poisoned','mort de chagrin':'died of grief','abattu par le Chasseur':'shot by the Hunter','éliminé au vote':'voted out','bouc émissaire':'scapegoat','tué par le Loup Blanc':'killed by the White Werewolf','contaminé par la rouille':'killed by rust','désigné par le Maire':'chosen by the Mayor',
+'avant la partie':'before the game','Base conseillée':'Suggested base','Base personnalisée':'Custom base','Composition conseillée.':'Suggested setup.','Composition personnalisée.':'Custom setup.',
+'Trop de loups : ils doivent être moins nombreux que les villageois.':'Too many werewolves: they must be fewer than the villagers.','Animation d\'ouverture : touchez pour passer':'Opening animation: tap to skip','Oz Loup-Garou':'Oz Werewolf',
+'Chaque nuit, les Loups-Garous se réveillent ensemble et choisissent une victime. Le jour, ils se font passer pour des villageois.':'Each night, the Werewolves wake up together and choose a victim. By day, they pretend to be villagers.',
+'Aucun pouvoir : écoute, débats et vote pour démasquer les Loups-Garous.':'No power: listen, debate and vote to unmask the Werewolves.',
+'Chaque nuit, elle découvre le rôle d\'un joueur de son choix. Elle doit guider le village sans se faire repérer par les loups.':'Each night, she discovers the role of a player of her choice. She must guide the village without being spotted by the werewolves.',
+'Elle possède une potion de vie pour sauver la victime des loups et une potion de mort pour éliminer un joueur. Chacune ne sert qu\'une fois.':'She has a healing potion to save the werewolves\' victim and a poison potion to eliminate a player. Each can be used only once.',
+'S\'il meurt, de nuit comme de jour, il tire aussitôt sur un joueur de son choix, qui meurt avec lui.':'If he dies, by night or by day, he immediately shoots a player of his choice, who dies with him.',
+'La première nuit, il désigne deux Amoureux. Si l\'un meurt, l\'autre meurt de chagrin.':'On the first night, he chooses two Lovers. If one dies, the other dies of grief.',
+'Pendant le tour des loups, elle peut entrouvrir les yeux pour les espionner. Si les loups la surprennent, elle meurt à la place de leur victime.':'During the werewolves\' turn, she may peek to spy on them. If the werewolves catch her, she dies instead of their victim.',
+'La première nuit, il peut échanger sa carte contre l\'une des deux cartes laissées au centre.':'On the first night, he may swap his card with one of the two cards left in the middle.',
+'Élu par le village, sa voix compte double et il départage les égalités. En mourant, il désigne son successeur.':'Elected by the village, his vote counts double and he breaks ties. When dying, he chooses his successor.',
+'Chaque nuit, il protège un joueur de l\'attaque des loups, mais jamais le même deux nuits de suite.':'Each night, he protects a player from the werewolves\' attack, but never the same one two nights in a row.',
+'Il résiste à la première attaque des Loups-Garous.':'He survives the first Werewolf attack.',
+'En cas d\'égalité au vote, c\'est lui qui est éliminé à la place des ex æquo.':'If the vote is tied, he is eliminated instead of the tied players.',
+'S\'il est désigné par le vote, il révèle sa carte et il est gracié, mais il ne vote plus.':'If voted out, he reveals his card and is spared, but he no longer votes.',
+'Chaque nuit, il charme deux joueurs. Il gagne seul quand tous les joueurs vivants sont charmés.':'Each night, he charms two players. He wins alone when all living players are charmed.',
+'Chaque nuit, il désigne un joueur qui aura deux voix de plus contre lui au vote suivant.':'Each night, he chooses a player who will get two extra votes against them at the next vote.',
+'Une fois dans la partie, il peut incendier un bâtiment, avec l\'extension Le Village.':'Once per game, he may set a building on fire, with The Village expansion.',
+'Chaque nuit, il emprunte le pouvoir d\'une des cartes posées au centre, jusqu\'à la nuit suivante.':'Each night, he borrows the power of one of the cards in the middle, until the next night.',
+'Chaque nuit, il désigne un joueur : il apprend s\'il y a un loup parmi ce joueur et ses deux voisins. S\'il n\'y en a pas, il perd son flair.':'Each night, he points to a player: he learns whether there is a werewolf among that player and their two neighbours. If not, he loses his sense of smell.',
+'Une fois dans la partie, par un signe convenu avec le meneur, il déclenche un second vote immédiat.':'Once per game, with a sign agreed with the game master, he triggers an immediate second vote.',
+'Les deux Sœurs se reconnaissent la première nuit et peuvent se faire confiance.':'The two Sisters recognise each other on the first night and can trust each other.',
+'Les trois Frères se reconnaissent la première nuit et peuvent se faire confiance.':'The three Brothers recognise each other on the first night and can trust each other.',
+'La première nuit, il choisit un modèle. Si son modèle meurt, il devient Loup-Garou.':'On the first night, he chooses a role model. If the model dies, he becomes a Werewolf.',
+'Chaque matin, son ours grogne si l\'un de ses voisins est un Loup-Garou.':'Every morning, his bear growls if one of his neighbours is a Werewolf.',
+'S\'il est dévoré, le premier Loup-Garou à sa gauche meurt la nuit suivante.':'If he is devoured, the first Werewolf to his left dies the following night.',
+'Quand un joueur est éliminé au vote, elle peut se révéler et reprendre son rôle en secret.':'When a player is voted out, she may reveal herself and secretly take over their role.',
+'Il gagne seul s\'il est éliminé au premier vote. Sinon, il joue comme un villageois.':'He wins alone if voted out at the first vote. Otherwise, he plays as a villager.',
+'Le village est séparé en deux groupes. Il gagne si tous les joueurs de l\'autre groupe sont éliminés.':'The village is split into two groups. He wins if all players of the other group are eliminated.',
+'Un villageois dont la carte est visible de tous : chacun sait qu\'il est innocent.':'A villager whose card is visible to all: everyone knows he is innocent.',
+'La première nuit, il choisit de rejoindre les Loups-Garous ou de rester villageois.':'On the first night, he chooses to join the Werewolves or to stay a villager.',
+'Il joue avec les loups, mais une nuit sur deux il peut dévorer un loup. Il gagne s\'il est le dernier survivant.':'He plays with the werewolves, but every other night he may devour a werewolf. He wins if he is the last survivor.',
+'Une fois dans la partie, il peut transformer la victime des loups en Loup-Garou au lieu de la tuer.':'Once per game, he may turn the werewolves\' victim into a Werewolf instead of killing them.',
+'Tant qu\'aucun loup n\'est mort, il dévore une seconde victime chaque nuit.':'As long as no werewolf has died, he devours a second victim each night.',
+'Camp des Loups-Garous':'Werewolf side','Joue pour lui seul':'Plays alone','Village… ou loups':'Village… or werewolves','Camp du village':'Village side',
+'Les rôles en jeu':'The roles in play','Avant la nuit':'Before the night','Passer la présentation':'Skip the introduction','Présenter les rôles en début de partie':'Introduce the roles at the start',
+'Avant que la nuit tombe, voici les rôles en jeu ce soir.':'Before night falls, here are the roles in play tonight.','Que la partie commence !':'Let the game begin!','Écoutez, ou passez la présentation.':'Listen, or skip the introduction.',
+'(Meneur) La Petite Fille peut espionner : surveillez-la.':'(Game master) The Little Girl may spy: keep an eye on her.',
+'Les Loups-Garous ont-ils surpris la Petite Fille en train d\'espionner ?':'Did the Werewolves catch the Little Girl spying?','Si oui, elle meurt à la place de la victime prévue.':'If so, she dies instead of the intended victim.','Oui, elle est surprise':'Yes, she is caught',
+'La Petite Fille a été surprise par les loups':'The Little Girl was caught by the werewolves',
+'Un loup de moins':'One werewolf less','Un loup de plus':'One werewolf more','simplifiée':'simplified','découverte':'discovery','complète':'complete',
+'Vue complète':'Full view','· Raccourcis : Espace = pause, → = suivant, ← = précédent':'· Shortcuts: Space = pause, → = next','Une application':'An app by','Fin de partie :':'End of game:'
+};
+const EN_TPL=[
+ [/^(Les Loups-Garous|Les simples villageois|[^:.!?…]+) : (.+)$/,(m,a,b)=>{const h=EN[b];if(h==null)return null;return `${({'Les Loups-Garous':'The Werewolves','Les simples villageois':'The villagers'})[a]||trTerms(a)}: ${h}`}],
+ [/^Loups-Garous × (\d+)$/,'Werewolves × $1'],[/^Simples villageois × (\d+)$/,'Villagers × $1'],
+ [/^Bienvenue à Thiercelieux\. (\d+) joueurs, dont (\d+) Loups?-Garous?, sont réunis ce soir\.$/,'Welcome to Miller\'s Hollow. $1 players, including $2 Werewolves, are gathered tonight.'],
+ [/^Hélas, le village découvre une victime : c'était ([^.!?…]+)\.$/,'Alas, the village finds a victim: it was $1.'],
+ [/^Hélas, le village découvre une victime : ([^.!?…]+)\.$/,'Alas, the village finds a victim: $1.'],
+ [/^Hélas, le village découvre (\d+) victimes : ([^.!?…]+)\.$/,'Alas, the village finds $1 victims: $2.'],
+ [/^([^.!?…:]+), qui était ([^.!?…]+?)(, par chagrin d'amour)?$/,(m,a,b,c)=>`${trCap(a)}, who was ${trCap(b)}${c?', of a broken heart':''}`],
+ [/^Le village a tranché\. ([^.!?…]+) retourne sa carte : c'était ([^.!?…]+) !$/,'The village has decided. $1 turns over their card: it was $2!'],
+ [/^Le village a choisi ([^.!?…]+) comme Maire\. Sa voix comptera double\.$/,'The village has chosen $1 as Mayor. Their vote will count double.'],
+ [/^Dans un dernier souffle, le Chasseur tire sur ([^.!?…]+), qui était ([^.!?…]+)\.$/,'With his last breath, the Hunter shoots $1, who was $2.'],
+ [/^Dans un dernier souffle, le Chasseur tire\. ([^.!?…]+) s'effondre\.$/,'With his last breath, the Hunter shoots. $1 collapses.'],
+ [/^Fou de chagrin, ([^.!?…]+) rejoint son amour dans la mort : c'était ([^.!?…]+)\.$/,'Heartbroken, $1 follows their love into death: it was $2.'],
+ [/^Avant de mourir, le Maire confie son écharpe à ([^.!?…]+)\.$/,'Before dying, the Mayor hands his sash to $1.'],
+ [/^Le Maire tranche : ([^.!?…]+) est éliminé\. C'était ([^.!?…]+)\.$/,'The Mayor decides: $1 is eliminated. It was $2.'],
+ [/^Le Maire tranche\. ([^.!?…]+) est éliminé\.$/,'The Mayor decides. $1 is eliminated.'],
+ [/^La rouille a fait son œuvre : ([^.!?…]+) est retrouvé mort\.$/,'The rust has done its work: $1 is found dead.'],
+ [/^Égalité ! Comme le veut la coutume, le Bouc émissaire(?:, ([^.!?…]+),)? est sacrifié à la place des ex æquo\.$/,(m,a)=>`Tie! As tradition demands, the Scapegoat${a?', '+trCap(a)+',':''} is sacrificed instead of the tied players.`],
+ [/^Une plume noire a été déposée devant la maison de ([^.!?…]+) : le Corbeau lui inflige deux voix de plus au vote\.$/,'A black feather was left at $1\'s door: the Raven gives them two extra votes.'],
+ [/^([^.!?…]+) se révèle : c'est la Servante dévouée ! Elle reprend en secret le rôle de ([^.!?…]+)\.$/,'$1 reveals herself: she is the Devoted Servant! She secretly takes over $2\'s role.'],
+ [/^([^.!?…]+) quitte la partie sans montrer sa carte\.$/,'$1 leaves the game without showing their card.'],
+ [/^Égalité ! Si le Maire est en vie, c'est lui qui départage\. Sinon, nouveau vote entre les ex æquo, qui votent aussi\. Trois, deux, un : votez !$/,'Tie! If the Mayor is alive, he decides. Otherwise, a new vote between the tied players, who vote too. Three, two, one: vote!'],
+ [/^Égalité ! nouveau vote entre les ex æquo, qui votent aussi\. Trois, deux, un : votez !$/,'Tie! New vote between the tied players, who vote too. Three, two, one: vote!'],
+ [/^D'après le jeu, ([^.!?…]+) ! Terminer la partie \?$/,'According to the game, $1! End the game?'],
+ [/^L'Infect Père des Loups infecte-t-il ([^.!?…]+) \?$/,'Does the Accursed Wolf-Father infect $1?'],
+ [/^La Sorcière sauve-t-elle ([^.!?…]+) avec sa potion de vie \?$/,'Does the Witch save $1 with her healing potion?'],
+ [/^La Servante dévouée(?: \(([^.!?…]+)\))? se révèle-t-elle pour prendre le rôle de ([^.!?…]+) \?$/,(m,a,b)=>`Does the Devoted Servant${a?' ('+trCap(a)+')':''} reveal herself to take ${trCap(b)}'s role?`],
+ [/^Montrez discrètement à la Voyante : ([^.!?…]+) est ([^.!?…]+)\.$/,'Discreetly show the Seer: $1 is $2.'],
+ [/^Le Montreur d'ours se promène avec son ours… (.*)$/,(m,a)=>'The Bear Tamer walks his bear… '+(a.includes('grogne')?'and the bear growls!':'the bear stays silent.')],
+ [/^(\d+) joueurs : (\d+) Loup\(s\)-Garou\(s\), (\d+) carte\(s\) spéciale\(s\), (\d+) simple\(s\) villageois\.(.*)$/,(m,a,b,c,d,e)=>`${a} players: ${b} Werewolf(s), ${c} special card(s), ${d} villager(s).${e.replace('Base conseillée','Suggested base').replace('Base personnalisée','Custom base').replace(/ \+ (\d+) personnage\(s\) d'extension\./,' + $1 expansion character(s).')}`],
+ [/^Trop de rôles : retirez (\d+) carte\(s\) ou ajoutez des joueurs\.$/,'Too many roles: remove $1 card(s) or add players.'],
+ [/^Mélangez ces (\d+) cartes et donnez-en une, face cachée, à chacun des (\d+) joueurs\.(.*)$/,(m,a,b,c)=>`Shuffle these ${a} cards and give one, face down, to each of the ${b} players.`+trSentences(c)],
+ [/^Voici les (\d+) rôles que l'appli va tirer au sort entre les joueurs\.(.*)$/,(m,a,b)=>`Here are the ${a} roles the app will draw at random between the players.`+trSentences(b)],
+ [/^Rôles distribués aux (\d+) joueurs\.$/,'Roles dealt to the $1 players.'],
+ [/^(\d+) \/ (\d+) joueurs notés\.$/,'$1 / $2 players recorded.'],
+ [/^Je suis ([^.!?…]+) : voir mon rôle$/,'I am $1: see my role'],
+ [/^([^.!?…]+), tu es$/,'$1, you are'],[/^([^.!?…]+), voici la carte de :$/,'$1, here is the card of:'],[/^Autour de ([^.!?…]+) :$/,'Around $1:'],
+ [/^(\d+) voix disponibles? sur cet appareil\.$/,'$1 voice(s) available on this device.'],
+ [/^(\d+) en vie$/,'$1 alive'],[/^(\d+) loups?$/,'$1 werewolf(s)'],[/^· (\d+) villageois et autres$/,'· $1 villagers and others'],
+ [/^Composition proposée \(règle de base, partie ([^.!?…]+)\) :$/,(m,a)=>`Suggested setup (base rules, ${trWord(a)} game):`],
+ [/^(\d+) Loups-Garous$/,'$1 Werewolves'],[/^et$/,'and'],[/^(\d+) simples villageois$/,'$1 villagers'],
+ [/^Vous pourrez la modifier et ajouter des extensions à l'étape suivante\.$/,'You can change it and add expansions in the next step.'],
+ [/^ ?([^.!?…]+) — (\d+) joueurs en vie sur (\d+)(.*)$/,(m,a,b,c,d)=>` ${trTerms(a)} — ${b} of ${c} players alive${d.replace(/il y a (\d+) min/,'$1 min ago').replace(/il y a (\d+) h/,'$1 h ago')}`],
+ [/^Éliminés : ([^.!?…]+)\.$/,(m,a)=>'Eliminated: '+trTerms(a)+'.'],
+ [/^(\d+) joueurs$/,'$1 players'],[/^Joueur (\d+)$/,'Player $1'],[/^Villageois \(ex-Voleur\)$/,'Villager (ex-Thief)'],
+ [/^La Voyante a vu la carte de ([^.!?…]+)$/,'The Seer saw the card of $1'],[/^Renard : ([^.!?…]+)$/,(m,a)=>'Fox: '+(a.includes('aucun')?'no werewolf, power lost':'werewolf sniffed')],
+ [/^Amoureux : ([^.!?…]+) et ([^.!?…]+)$/,'Lovers: $1 and $2'],[/^Maire : ([^.!?…]+)$/,'Mayor: $1'],[/^Nouveau Maire : ([^.!?…]+)$/,'New Mayor: $1'],[/^Corbeau : ([^.!?…]+)$/,'Raven: $1'],
+ [/^Potion de mort sur ([^.!?…]+)$/,'Poison potion on $1'],[/^Victime désignée par les loups : ([^.!?…]+)$/,'Victim chosen by the werewolves: $1'],[/^([^.!?…]+) est infecté et devient Loup-Garou$/,'$1 is infected and becomes a Werewolf'],
+ [/^([^.!?…]+) devient Simple villageois$/,'$1 becomes a Villager'],[/^([^.!?…]+) reprend le rôle : ([^.!?…]+)$/,'$1 takes over the role: $2'],
+ [/^([^.!?…]+) : (dévoré|empoisonné|mort de chagrin|abattu par le Chasseur|éliminé au vote|bouc émissaire|tué par le Loup Blanc|contaminé par la rouille|désigné par le Maire)$/,(m,a,b)=>`${trCap(a)}: ${EN[b]}`],
+ [/^([^.!?…]+) · (dévoré|empoisonné|mort de chagrin|abattu par le Chasseur|éliminé au vote|bouc émissaire|tué par le Loup Blanc|contaminé par la rouille|désigné par le Maire)$/,(m,a,b)=>`${trCap(a)} · ${EN[b]}`]
+];
+function trCap(x){if(typeof x!=='string')return x;if(x.includes(' ; '))return x.split(' ; ').map(trCap).join(' ; ');const r=trOne(x.trim());if(r!=null)return r;return trTerms(x.replace(/^une des deux /,'one of the two ').replace(/^un des trois /,'one of the three ').replace(/^(un|une) /,'a ').replace(/^(le|la) /,'the ').replace(/^l'/,'the '))}
+const EN_TERM_RE=EN_TERMS.map(([f,e])=>{const L='A-Za-zÀ-ÿ',esc=f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const pre=/^[A-Za-zÀ-ÿ]/.test(f)?`(^|[^${L}])`:'()',post=/[A-Za-zÀ-ÿ]$/.test(f)?`(?![${L}])`:'';return [new RegExp(pre+esc+post,'g'),e]});
+function trTerms(t){let o=t;for(const [re,e] of EN_TERM_RE)o=o.replace(re,(m,p1)=>p1+e);return o}
+function trWord(t){const k=String(t);const low={simplifiée:'simplified',découverte:'discovery',complète:'complete'};return low[k]||EN[k]||trTerms(k)}
+function trOne(t){
+  if(EN[t]!=null)return EN[t];
+  for(const [re,rep] of EN_TPL){if(!re.test(t))continue;if(typeof rep==='function'){const mm=t.match(re);const r=rep(...mm);if(r==null)continue;return r}return t.replace(re,(m,...g)=>rep.replace(/\$(\d)/g,(_,i)=>trCap(g[i-1]||'')))}
+  return null;
+}
+function trSentences(t){
+  if(!t)return t;const lead=t.match(/^\s*/)[0],tail=t.match(/\s*$/)[0],core=t.trim();if(!core)return t;
+  let r=trOne(core);if(r!=null)return lead+r+tail;
+  let m=core.match(/^✓ (.+)$/);if(m)return lead+'✓ '+trSentences(m[1])+tail;
+  if(core.includes(' · '))return lead+core.split(' · ').map(x=>trSentences(x)).join(' · ')+tail;
+  const parts=core.split(/(?<=[.!?…])\s+(?=[A-ZÀ-Ý«])/);
+  if(parts.length>1){const out=[];let i=0;
+    while(i<parts.length){let done=false;for(let k=parts.length;k>i+0;k--){const c=parts.slice(i,k).join(' '),x=trOne(c);if(x!=null){out.push(x);i=k;done=true;break}}
+      if(!done){out.push(trTerms(parts[i]));i++}}
+    return lead+out.join(' ')+tail}
+  return lead+trTerms(core)+tail;
+}
+function tr(t){return LANG==='en'?trSentences(String(t)):t}
+const trDone=new WeakMap();
+function trNode(n){
+  if(n.nodeType===3){const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.isContentEditable||(p.closest&&p.closest('[data-notr]')))return;
+    if(trDone.get(n)===n.data)return;const v=trSentences(n.data);trDone.set(n,v);if(v!==n.data)n.data=v;return}
+  if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.nodeName))return;
+  for(const a of ['placeholder','aria-label','title'])if(n.hasAttribute&&n.hasAttribute(a)){const v=n.getAttribute(a),t=trSentences(v);if(t!==v)n.setAttribute(a,t)}
+  if(n.matches&&n.matches('input,textarea'))return;
+  for(const c of n.childNodes)trNode(c);
+}
+function startI18n(){
+  if(LANG!=='en')return;document.documentElement.lang='en';document.title='Oz Werewolf – Game master';trNode(document.body);
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else{m.addedNodes.forEach(trNode);if(m.type==='attributes')trNode(m.target)}}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title']});
+}
+
 /* n1 = ordre d'appel la 1re nuit, nx = nuits suivantes (règle officielle, p. 24 du Pacte) */
 const ROLES=[
  /* ---- Jeu de base ---- */
@@ -575,10 +970,10 @@ function renderLevels(){
   $('levels').innerHTML=Object.entries(LEVELS).map(([k,L])=>`<button class="${k===level?'main':'ghost'}" data-l="${k}" aria-pressed="${k===level}">${L.n}</button>`).join('');
   const L=LEVELS[level];
   $('levelInfo').innerHTML=`${L.d} Rôles : ${L.r.map(k=>`<span class="tag">${nameOf(k)}</span>`).join('')}`;
-  $('exts').innerHTML=['nl','village','perso'].map(k=>`<button class="ext ${ext[k]?'on':''}" data-x="${k}" aria-pressed="${ext[k]}"><b>${ext[k]?'✓ ':'+ '}${EXT[k].n}</b><small>${EXT[k].d}</small></button>`).join('');
+  $('exts').innerHTML=['nl','village','perso'].map(k=>`<button class="ext ${ext[k]?'on':''} ${isPremium()?'':'lock'}" data-x="${k}" aria-pressed="${ext[k]}"><b>${ext[k]?'✓ ':'+ '}${EXT[k].n}</b><small>${EXT[k].d}</small></button>`).join('');
 }
 $('levels').onclick=e=>{const b=e.target.closest('[data-l]');if(b){applySugg(b.dataset.l);renderRoles()}};
-$('exts').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const k=b.dataset.x;ext[k]=!ext[k];
+$('exts').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;if(!isPremium()){openPremium('Les extensions font partie de Premium.');return}const k=b.dataset.x;ext[k]=!ext[k];
   if(!ext[k])for(const r of ROLES)if(r.x===k&&!r.auto)on[r.k]=false;renderRoles()};
 function renderSugg(){
   const cols=Object.keys(LEVELS);
@@ -672,7 +1067,7 @@ try{const v=JSON.parse(localStorage.getItem('ozlg-set')||'{}');for(const el of S
 function saveSet(){try{const o=Object.fromEntries(SET.map(el=>[el.id,el.value]));const n=id=>{const v=VOICES[+$(id).value];return $(id).value!==''&&v?v.name:''};o.voiceDayName=n('voiceDay');o.voiceNightName=n('voiceNight');delete o.voiceDay;delete o.voiceNight;localStorage.setItem('ozlg-set',JSON.stringify(o))}catch(e){}}
 for(const el of SET)el.addEventListener('change',()=>{
   if(el.type==='number'){const n=Math.round(+el.value||+el.dataset.def);el.value=Math.min(+el.max,Math.max(+el.min,n))}
-  saveSet();syncToggles();if(el.id==='mvol'||el.id==='music')music.apply();if(['roleView','nightDim'].includes(el.id)&&typeof applyDiscreet==='function')applyDiscreet();
+  saveSet();syncToggles();if(el.id==='mvol'||el.id==='music')music.apply();if(['roleView','nightDim'].includes(el.id)&&typeof applyDiscreet==='function')applyDiscreet();if(el.id==='viewMode'&&typeof applyView==='function')applyView();
 });
 $('resetSet').onclick=()=>{for(const el of SET)el.value=el.dataset.def;saveSet();syncToggles();music.apply();$('resetSet').textContent='Réglages réinitialisés';setTimeout(()=>$('resetSet').textContent='Réinitialiser les réglages',2000)};
 $('testDay').onclick=()=>speak('Le jour se lève sur Thiercelieux. Le village se réveille.',false);
@@ -680,7 +1075,7 @@ $('testNight').onclick=()=>speak('La nuit tombe. Loups-Garous, réveillez-vous.'
 const chronoOn=()=>$('chrono').value==='1';
 function syncToggles(){
   $('tToggle').textContent='Chrono : '+(chronoOn()?'activé':'désactivé');
-  $('mToggle').textContent='Musique : '+($('music').value==='1'?'activée':'coupée');
+  $('mToggle').textContent='Musique : '+(isPremium()&&$('music').value==='1'?'activée':'coupée');
   for(const id of ['tMinus','tPlus','tRestart'])$(id).disabled=!chronoOn();
 }
 
@@ -734,12 +1129,65 @@ const SFX=(()=>{
     mix.connect(g).connect(dest);env(g,t,.04,level,dur-.4,.35);o.start(t);o.stop(t+dur+.1);
   }
   function thud(ctx,dest,t,level=.6){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(40,t+.25);o.connect(g).connect(dest);env(g,t,.005,level,0,.3);o.start(t);o.stop(t+.35)}
+  /* Aboiement hargneux : attaque sèche, voix rauque qui retombe */
+  function bark(ctx,dest,t,f=440,level=.5){
+    const o=ctx.createOscillator(),o2=ctx.createOscillator(),mix=ctx.createGain(),g=ctx.createGain();
+    o.type='sawtooth';o2.type='square';
+    o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.25,t+.03);o.frequency.exponentialRampToValueAtTime(f*.55,t+.16);
+    o2.frequency.setValueAtTime(f*.5,t);o2.frequency.exponentialRampToValueAtTime(f*.3,t+.16);
+    const g2=ctx.createGain();g2.gain.value=.35;o2.connect(g2).connect(mix);
+    for(const [ff,q,a] of [[900,5,1],[1700,6,.6],[2800,8,.25]]){const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=ff;bp.Q.value=q;const ga=ctx.createGain();ga.gain.value=a;o.connect(bp).connect(ga).connect(mix)}
+    const n=noise(ctx,.2),nb=ctx.createBiquadFilter(),ng=ctx.createGain();nb.type='bandpass';nb.frequency.value=1500;nb.Q.value=1;ng.gain.value=.5;n.connect(nb).connect(ng).connect(mix);
+    mix.connect(g).connect(dest);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(level,t+.006);g.gain.exponentialRampToValueAtTime(level*.5,t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+.19);
+    o.start(t);o2.start(t);n.start(t);o.stop(t+.22);o2.stop(t+.22);n.stop(t+.22);
+  }
+  /* Grondement rapide entre deux aboiements */
+  function snarl(ctx,dest,t,dur=.6,f=420,level=.3){
+    const o=ctx.createOscillator(),am=ctx.createGain(),g=ctx.createGain(),bp=ctx.createBiquadFilter();
+    o.type='sawtooth';o.frequency.setValueAtTime(f*.45,t);o.frequency.linearRampToValueAtTime(f*.6,t+dur);
+    bp.type='bandpass';bp.frequency.value=f*2.2;bp.Q.value=2;
+    const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.type='square';lfo.frequency.value=38;lg.gain.value=.5;am.gain.value=.5;lfo.connect(lg).connect(am.gain);
+    const n=noise(ctx,dur+.1),nb=ctx.createBiquadFilter();nb.type='bandpass';nb.frequency.value=f*2.5;nb.Q.value=1.5;n.connect(nb).connect(am);
+    o.connect(bp).connect(am);am.connect(g).connect(dest);env(g,t,.03,level,dur-.12,.1);
+    for(const x of [o,lfo,n]){x.start(t);x.stop(t+dur+.1)}
+  }
+  /* Chair qui se déchire : souffle bref et grinçant */
+  function tear(ctx,dest,t,level=.45){
+    const n=noise(ctx,.3),bp=ctx.createBiquadFilter(),g=ctx.createGain();bp.type='bandpass';bp.Q.value=2.5;
+    bp.frequency.setValueAtTime(3200,t);bp.frequency.exponentialRampToValueAtTime(900,t+.22);
+    n.connect(bp).connect(g).connect(dest);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(level,t+.02);
+    for(let k=1;k<6;k++)g.gain.setValueAtTime(level*(k%2?.25:1),t+.02+k*.03);
+    g.gain.exponentialRampToValueAtTime(.0001,t+.26);n.start(t);n.stop(t+.3);
+  }
+  /* Cri humain de douleur : voyelle « a » qui monte, tremble, se brise */
+  function scream(ctx,dest,t,dur=1.6,base=520,peak=980,level=.32){
+    const o=ctx.createOscillator(),o2=ctx.createOscillator(),src=ctx.createGain(),g=ctx.createGain();
+    o.type='sawtooth';o2.type='sawtooth';o2.detune.value=18;
+    const N=40,curve=new Float32Array(N);
+    for(let i=0;i<N;i++){const x=i/(N-1),shape=x<.25?base+(peak-base)*(x/.25):peak-(peak-base*.75)*Math.pow((x-.25)/.75,1.6);curve[i]=shape*(1+(Math.random()-.5)*.06)}
+    o.frequency.setValueCurveAtTime(curve,t,dur);o2.frequency.setValueCurveAtTime(curve,t,dur);
+    const vib=ctx.createOscillator(),vg=ctx.createGain();vib.frequency.value=7.5;vg.gain.value=22;vib.connect(vg);vg.connect(o.frequency);vg.connect(o2.frequency);
+    const g2=ctx.createGain();g2.gain.value=.7;o.connect(src);o2.connect(g2).connect(src);
+    const breath=noise(ctx,dur+.1),bg=ctx.createGain();bg.gain.value=.35;breath.connect(bg).connect(src);
+    const mix=ctx.createGain();
+    for(const [ff,q,a] of [[850,7,1],[1250,8,.7],[2900,9,.35],[3600,10,.15]]){const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=ff;bp.Q.value=q;const ga=ctx.createGain();ga.gain.value=a;src.connect(bp).connect(ga).connect(mix)}
+    const trem=ctx.createOscillator(),tg=ctx.createGain(),am=ctx.createGain();trem.frequency.value=11;tg.gain.value=.18;am.gain.value=.82;trem.connect(tg).connect(am.gain);
+    mix.connect(am).connect(g).connect(dest);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(level,t+.08);g.gain.setValueAtTime(level,t+dur*.7);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    for(const x of [o,o2,vib,breath,trem]){x.start(t);x.stop(t+dur+.1)}
+  }
   function attack(ctx,dest){
-    const t=ctx.currentTime+.05,out=verb(ctx,dest,1.6);
-    growl(ctx,out,t,1.8,240,.45);growl(ctx,out,t+.3,1.6,330,.35);
-    thud(ctx,out,t+.5);thud(ctx,out,t+.8,.5);
-    cry(ctx,out,t+.65,1.0,.2);
-    growl(ctx,out,t+1.5,1.3,200,.4);thud(ctx,out,t+1.7,.45);
+    const t=ctx.currentTime+.05,out=verb(ctx,dest,1.4);
+    /* la meute se jette sur la victime : aboiements de trois bêtes */
+    [[0,470],[.22,470],[.4,520],[.12,380],[.55,380],[.3,620],[.75,470],[.95,380],[1.15,620]].forEach(([d,f])=>bark(ctx,out,t+d,f*(0.95+Math.random()*.1),.45));
+    snarl(ctx,out,t+.5,.7,430,.25);snarl(ctx,out,t+1.4,.9,380,.28);
+    /* le cri de la victime, la chair qui se déchire */
+    scream(ctx,out,t+.7,1.7,520,1000,.34);
+    [1.0,1.25,1.55,1.9,2.2].forEach(d=>tear(ctx,out,t+d,.4));
+    thud(ctx,out,t+1.1,.55);thud(ctx,out,t+1.8,.45);
+    [1.7,1.95,2.3,2.6].forEach((d,i)=>bark(ctx,out,t+d,[470,380,620,470][i],.35));
+    scream(ctx,out,t+2.5,1.0,600,880,.26);
+    snarl(ctx,out,t+3.1,1.2,360,.3);
   }
   /* Foule qui scande « À mort ! » */
   function chant(ctx,dest,t,reps=4,level=.5){
@@ -765,10 +1213,10 @@ const SFX=(()=>{
   return {howl,wolves,attack,execution,growl,noise,env,verb};
 })();
 function sfxCtx(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
-function playSfx(name){if($('sfx').value!=='1')return;const c=sfxCtx();if(!c)return;try{const g=c.createGain();g.gain.value=.9;g.connect(c.destination);SFX[name](c,g)}catch(e){}}
+function playSfx(name){if(!sfxOn())return;const c=sfxCtx();if(!c)return;try{const g=c.createGain();g.gain.value=.9;g.connect(c.destination);SFX[name](c,g)}catch(e){}}
 const music=(()=>{
   let ctx=null,master=null,cur=null,curName='';
-  const on=()=>$('music').value==='1';
+  const on=()=>isPremium()&&$('music').value==='1';
   let ducked=false;
   const vol=()=>(+$('mvol').value/100)*0.5*(ducked?0.15:1);
   function init(){if(ctx)return;try{ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=vol();master.connect(ctx.destination)}catch(e){ctx=null}}
@@ -789,7 +1237,7 @@ const music=(()=>{
   const note=(base,st)=>base*Math.pow(2,st/12);
   const MOODS={
     nuit(sc){drone(sc,[55,82.4,110],'sine',600,.16);wind(sc,.035,400);every(sc,900,()=>{if(Math.random()<.55)for(let i=0;i<3;i++)setTimeout(()=>blip(sc,4200+Math.random()*300,.05,.02,'triangle'),i*70)})},
-    loups(sc){drone(sc,[41.2,61.7,82.4],'sawtooth',220,.14);wind(sc,.04,250);every(sc,9000,()=>{if(Math.random()<.6&&$('sfx').value==='1')SFX.howl(ctx,sc.g,ctx.currentTime+.05,300+Math.random()*200,3,.05)});every(sc,1100,()=>{blip(sc,60,.25,.35,'sine',.6);setTimeout(()=>blip(sc,55,.22,.25,'sine',.6),260)})},
+    loups(sc){drone(sc,[41.2,61.7,82.4],'sawtooth',220,.14);wind(sc,.04,250);every(sc,9000,()=>{if(Math.random()<.6&&sfxOn())SFX.howl(ctx,sc.g,ctx.currentTime+.05,300+Math.random()*200,3,.05)});every(sc,1100,()=>{blip(sc,60,.25,.35,'sine',.6);setTimeout(()=>blip(sc,55,.22,.25,'sine',.6),260)})},
     mystere(sc){drone(sc,[110,164.8,220],'triangle',1200,.08);every(sc,700,()=>{if(Math.random()<.7)blip(sc,note(880,PENTA[Math.floor(Math.random()*PENTA.length)]),2.2,.05,'sine')})},
     sorciere(sc){drone(sc,[73.4,110,138.6],'triangle',700,.1);every(sc,350,()=>{if(Math.random()<.6)blip(sc,300+Math.random()*500,.12,.06,'sine',1.8)})},
     amour(sc){drone(sc,[130.8,164.8,196],'sine',1500,.08);every(sc,600,()=>{blip(sc,note(523,[0,4,7,12,16][Math.floor(Math.random()*5)]),1.6,.06,'triangle')})},
@@ -840,6 +1288,89 @@ function moodOf(s){
 let voiceOn=true,ac=null;
 const APP=!!window.OzTTS;
 function tts(o){try{window.OzTTS.postMessage(JSON.stringify(o))}catch(e){}}
+
+/* ---- Premium & publicité ---- */
+// Version gratuite : partie complète avec les rôles de la boîte de base, la voix, les questions et la narration.
+// Une publicité au début de la partie et au début de chaque journée.
+// Premium (achat unique) : plus de publicité + fonctions de confort.
+let BOUGHT=false,TESTMODE=true,TESTLIC=false,PRICE_TXT='4,99 €';
+try{TESTLIC=localStorage.getItem('ozlg-premium')==='1'}catch(e){}
+function isPremium(){return BOUGHT||(TESTMODE&&TESTLIC)}
+const sfxOn=()=>isPremium()&&$('sfx').value==='1';
+const LOCKED=['sfx','music','duckOn','mvol','voiceDay','voiceNight','viewMode','presentOn','testDay','testNight'];
+function applyPremium(){
+  const P=isPremium();
+  for(const id of LOCKED){const el=$(id);if(!el)continue;el.disabled=!P;const row=el.closest('.opt');if(row)row.classList.toggle('locked',!P)}
+  $('premBtn').classList.toggle('on',P);$('premBtn').textContent=P?'★ Premium activé':'★ Premium';
+  $('premOwned').hidden=!P;$('premOnce').hidden=P;$('premBuy').hidden=P;$('premPrice').hidden=P;
+  $('premPrice').textContent=PRICE_TXT;
+  $('testLicRow').hidden=!TESTMODE;$('testLic').checked=TESTLIC;
+  $('premRestore').hidden=!APP;
+  if(!P&&$('game').hidden){let ch=false;for(const k of Object.keys(ext))if(ext[k]){ext[k]=false;ch=true;for(const r of ROLES)if(r.x===k&&!r.auto)on[r.k]=false}if(ch&&typeof renderRoles==='function')renderRoles()}
+  if(typeof renderLevels==='function'&&$('game').hidden)renderLevels();
+  syncToggles();try{music.apply()}catch(e){}
+  if(!$('game').hidden){applyView()}else showResume();
+}
+function openPremium(why){
+  $('premWhy').textContent=why||'';$('premMsg').textContent='';
+  $('premium').hidden=false;applyPremium();
+}
+$('premBtn').onclick=()=>openPremium('');
+$('premClose').onclick=()=>{$('premium').hidden=true};
+$('testLic').onchange=()=>{TESTLIC=$('testLic').checked;try{localStorage.setItem('ozlg-premium',TESTLIC?'1':'0')}catch(e){}applyPremium();if(isPremium())clearAd()};
+$('premBuy').onclick=()=>{
+  if(APP){$('premMsg').textContent='Ouverture de Google Play…';tts({cmd:'buy'})}
+  else $('premMsg').textContent='L\'achat se fait dans l\'application Android (Google Play).'+(TESTMODE?' Pour essayer, cochez « Licence Premium (mode test) ».':'');
+};
+$('premRestore').onclick=()=>{$('premMsg').textContent='Recherche de vos achats…';tts({cmd:'restore'})};
+$('premCoffee').onclick=()=>{
+  if(APP){$('premMsg').textContent='Ouverture de Google Play…';tts({cmd:'coffee'})}
+  else $('premMsg').textContent='Le café s\'offre depuis l\'application Android. Merci de l\'intention !';
+};
+// Appels venant de l'application Android
+window.ozConfig=o=>{if(o&&'test' in o)TESTMODE=!!o.test;if(o&&o.price)PRICE_TXT=o.price;if(o&&'premium' in o)BOUGHT=!!o.premium;applyPremium()};
+window.ozPremium=v=>{BOUGHT=!!v;applyPremium();if(BOUGHT){$('premMsg').textContent='Premium est activé. Merci !';clearAd()}};
+window.ozStoreMsg=t=>{$('premMsg').textContent=t||''};
+window.ozCoffeeThanks=()=>{$('premMsg').textContent='Merci beaucoup pour le café ! ☕'};
+
+let adCont=null,adTimer=null,adSafety=null;
+function clearAd(){clearInterval(adTimer);clearTimeout(adSafety);$('houseAd').hidden=true;const c=adCont;adCont=null;if(c)c()}
+function houseAd(){
+  clearTimeout(adSafety);let n=5;$('houseAd').hidden=false;$('hAdGo').disabled=true;
+  $('hAdGo').innerHTML='Continuer dans <span id="adCount">5</span> s';
+  clearInterval(adTimer);adTimer=setInterval(()=>{n--;if(n>0){$('adCount').textContent=n}else{clearInterval(adTimer);$('hAdGo').disabled=false;$('hAdGo').textContent='Continuer ▶'}},1000);
+}
+function showAd(where,cont){
+  if(isPremium()){cont();return}
+  adCont=cont;
+  try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+  if(APP){tts({cmd:'ad',where});adSafety=setTimeout(houseAd,6000)}
+  else houseAd();
+}
+window.ozAdShowing=()=>{clearTimeout(adSafety)};
+window.ozAdDone=()=>{clearAd()};
+window.ozAdFailed=()=>{houseAd()};
+$('hAdGo').onclick=()=>clearAd();
+$('hAdPrem').onclick=()=>openPremium('');
+Object.assign(EN,{
+'★ Premium':'★ Premium','★ Premium activé':'★ Premium on','Passer à Premium':'Go Premium','Restaurer mes achats':'Restore purchases',
+'☕ Offrir un café au développeur':'☕ Buy the developer a coffee','Fermer':'Close','Licence Premium (mode test)':'Premium licence (test mode)',
+'Une seule fois, pour toujours. Pas d\'abonnement.':'Pay once, keep it forever. No subscription.',
+'Plus aucune publicité':'No more ads','Les extensions : Nouvelle Lune, Le Village, Personnages':'The expansions: New Moon, The Village, Characters',
+'Ambiance musicale à chaque étape et bruitages':'Music for every step and sound effects','Choix des voix du jour et de la nuit':'Choice of day and night voices',
+'Mode « un écran par action »':'“One screen per action” mode','Présentation des rôles en début de partie':'Role presentation at the start of the game',
+'Reprise d\'une partie interrompue':'Resume an interrupted game','Illustrations de victoire':'Victory illustrations',
+'Premium est activé. Merci pour votre soutien !':'Premium is on. Thank you for your support!','Premium est activé. Merci !':'Premium is on. Thank you!',
+'Publicité':'Advertisement','Jouez sans interruption':'Play without interruptions',
+'Avec Oz Loup-Garou Premium : plus de publicité, les extensions, l\'ambiance musicale et les bruitages, pour 4,99 € une seule fois.':'With Oz Werewolf Premium: no ads, the expansions, music and sound effects, for a one-time €4.99.',
+'★ Découvrir Premium':'★ Discover Premium','Continuer ▶':'Continue ▶','Ouverture de Google Play…':'Opening Google Play…','Recherche de vos achats…':'Looking for your purchases…',
+'L\'achat se fait dans l\'application Android (Google Play).':'Purchases are made in the Android app (Google Play).',
+'Pour essayer, cochez « Licence Premium (mode test) ».':'To try it, tick “Premium licence (test mode)”.',
+'Le café s\'offre depuis l\'application Android. Merci de l\'intention !':'The coffee is offered from the Android app. Thanks for the thought!',
+'Merci beaucoup pour le café ! ☕':'Thank you so much for the coffee! ☕',
+'Les extensions font partie de Premium.':'The expansions are part of Premium.','L\'ambiance musicale fait partie de Premium.':'Music is part of Premium.',
+'Le mode « un écran par action » fait partie de Premium.':'“One screen per action” mode is part of Premium.'
+});
 /* Pendant que la voix parle, l'ambiance s'efface puis revient */
 let duckTimer=null;
 let speaking=false,afterVoiceFn=null,speakSafety=null;
@@ -856,7 +1387,7 @@ function stopVoice(){if(APP)tts({cmd:'stop'});else if('speechSynthesis' in windo
 let VOICES=[];   // [{name, lang}]
 function savedSet(){try{return JSON.parse(localStorage.getItem('ozlg-set')||'{}')}catch(e){return {}}}
 function fillVoices(list){
-  VOICES=list.filter(v=>(v.lang||'').toLowerCase().startsWith('fr'));
+  VOICES=list.filter(v=>(v.lang||'').toLowerCase().startsWith(LANG));
   if(!VOICES.length)VOICES=list.slice(0,40);
   const sv=savedSet();
   const opt=(v,i)=>`<option value="${i}">${(v.name||'Voix '+(i+1)).replace(/[<&]/g,'')} · ${(v.lang||'').replace(/[<&]/g,'')}</option>`;
@@ -874,20 +1405,22 @@ function loadVoices(){
 }
 if('speechSynthesis' in window&&!APP)speechSynthesis.onvoiceschanged=loadVoices;
 function pickVoice(night){
+  if(!isPremium())return null;
   const id=night&&$('voiceNight').value!==''?$('voiceNight').value:$('voiceDay').value;
   return id===''?null:VOICES[+id]||null;
 }
 function speak(t,forceNight){
   if(!voiceOn||!t){return}
+  t=tr(t);
   const night=forceNight!=null?forceNight:!!(steps[idx]&&!steps[idx].isDay&&$('game').hidden===false);
   const v=pickVoice(night),pitch=+$('pitch').value;
   voiceStart(t);
-  if(APP){tts({cmd:'speak',text:t,rate:+$('rate').value,pitch,voice:v?{name:v.name,locale:v.lang}:null});return}
+  if(APP){tts({cmd:'speak',lang:LANG==='en'?'en-US':'fr-FR',text:t,rate:+$('rate').value,pitch,voice:v?{name:v.name,locale:v.lang}:null});return}
   if(!('speechSynthesis' in window))return;
   speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=+$('rate').value;u.pitch=pitch;
+  const u=new SpeechSynthesisUtterance(t);u.lang=LANG==='en'?'en-US':'fr-FR';u.rate=+$('rate').value;u.pitch=pitch;
   const all=speechSynthesis.getVoices();
-  const sv=v?all.find(x=>x.name===v.name):all.find(x=>x.lang&&x.lang.startsWith('fr'));if(sv){u.voice=sv;u.lang=sv.lang}
+  const sv=v?all.find(x=>x.name===v.name):all.find(x=>x.lang&&x.lang.startsWith(LANG));if(sv){u.voice=sv;u.lang=sv.lang}
   u.onend=voiceEnd;u.onerror=voiceEnd;
   speechSynthesis.speak(u);
 }
@@ -937,7 +1470,7 @@ function buildNight(){
     if($('callDead').value==='0'&&r.wolves&&!aliveOf('loups'))return false;
     return r.wolves||isOn(r.k);
   }).sort((a,b)=>(first?a.n1-b.n1:a.nx-b.nx));
-  for(const r of called)s.push({phase:N,name:r.n,k:r.k,say:r.wolves?wolfCall():r.call,end:r.end,t:r.wolves?T('tWolves'):T('tNight')});
+  for(const r of called)s.push({phase:N,name:r.n,k:r.k,say:r.wolves?wolfCall():r.call,end:r.end,t:r.wolves?T('tWolves'):T('tNight'),hint:r.wolves&&isOn('petitefille')&&firstOf('petitefille')?'(Meneur) La Petite Fille peut espionner : surveillez-la.':''});
   return s;
 }
 function wakeText(){
@@ -970,7 +1503,8 @@ function buildDay(){
 }
 function newCycle(){
   const pre=night===0&&isOn('ange')?[{phase:'Jour 0',name:'Le village se réunit',say:'L\'Ange est parmi vous : la partie commence par un débat et un vote, avant la première nuit.',t:10,tone:440,isDay:true},...voteDay('Jour 0',true)]:[];
-  night++;day++;steps=[...pre,...buildNight(),...buildDay()];idx=-1;
+  const intro=night===0&&isPremium()&&$('presentOn').value==='1'?[presentStep()]:[];
+  night++;day++;steps=[...intro,...pre,...buildNight(),...buildDay()];idx=-1;
 }
 function renderTL(){$('tl').innerHTML=steps.map((s,i)=>`<span class="${i===idx?'on':i<idx?'done':''}">${s.name}</span>`).join('')}
 function fmt(n){const m=Math.floor(n/60),s=n%60;return m?`${m}:${String(s).padStart(2,'0')}`:String(s)}
@@ -980,9 +1514,10 @@ function draw(){
   $('time').textContent=fmt(Math.max(0,left));$('ring').style.strokeDashoffset=total?1068*(1-Math.max(0,left)/total):0}
 function enter(i){
   clearInterval(timer);
-  if(i>=steps.length){if(night>=1){clearInterval(timer);try{music.pause(true)}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(window.ozDemoEnd)window.ozDemoEnd();return}newCycle();i=0}
+  if(i>=steps.length){newCycle();i=0}
   if(i<0)i=0;
   idx=i;const s=steps[i];
+  if(s.dawn&&!s.asked&&!s.adSeen&&!isPremium()){s.adSeen=true;try{music.stop&&music.stop()}catch(e){}showAd('day',()=>enter(i));return}
   afterVoiceFn=null;$('next').textContent='Suivant ▶';
   if(voiceOn&&s.say){speaking=true;clearTimeout(speakSafety);speakSafety=setTimeout(()=>{if(speaking)voiceEnd()},30000)}
   asks=[];pendingAdvance=false;$('ask').hidden=true;
@@ -991,14 +1526,14 @@ function enter(i){
   document.body.classList.toggle('day',!!s.isDay);
   $('moon').setAttribute('fill',s.isDay?'#ffd27a':'url(#moonG)');
   $('stepIcon').innerHTML=roleIcon(DAYICON(s),s.k?R[s.k].c:(s.isDay?'#ffb547':'#f4ead2'),60);
-  $('phase').textContent=s.phase;$('step').textContent=s.name;$('say').textContent=s.say+(s.hint?' '+s.hint:'');
+  $('phase').textContent=s.phase;$('step').textContent=s.name;$('say').textContent=s.present?'Avant que la nuit tombe, voici les rôles en jeu ce soir. Écoutez, ou passez la présentation.':s.say+(s.hint?' '+s.hint:'');
   $('tlab').textContent=chronoOn()?(s.isDay?'jour':'nuit'):'sans chrono';
   $('next').classList.remove('ready');
   left=total=s.wait?0:s.t;elapsed=0;music.play(moodOf(s));paused=false;$('pause').textContent='Pause';$('pause').disabled=false;$('go').hidden=true;
   const tolls=s.nightfall?+$('nightBell').value:0;
   const prev=steps[i-1];
   if(prev&&prev.k==='loups'&&!s.isDay&&G.victim!==undefined&&!(G.victimAnswered&&!G.victim)&&!s.attacked){s.attacked=true;playSfx('attack')}
-  if(s.k==='loups'&&$('sfx').value==='1'){playSfx('wolves');setTimeout(()=>speak(s.say),2600)}
+  if(s.k==='loups'&&sfxOn()){playSfx('wolves');setTimeout(()=>speak(s.say),2600)}
   else if(tolls){churchBell(tolls);setTimeout(()=>speak(s.say),tolls*1900+600)}
   else{bell(s.tone||(s.isDay?330:262),s.tone?2.4:1.2);setTimeout(()=>speak(s.say),s.tone?700:250)}
   $('tieBox').hidden=!s.result;
@@ -1010,13 +1545,15 @@ function enter(i){
     if(s.dawn)setTimeout(checkWin,50);
   }
   $('undo').hidden=!(s.k||s.dawn||s.elect||s.result);
-  renderTL();draw();renderBoard();applyDiscreet();buzz(s.isDay?[90]:[60,90,60]);
+  $('present').hidden=!s.present;if(s.present)renderPresent();
+  renderTL();draw();renderBoard();applyDiscreet();applyView();buzz(s.isDay?[90]:[60,90,60]);
   timer=setInterval(tick,1000);
 }
 function tick(){
   if(paused)return;
   if(speaking){if(chronoOn())$('tlab').textContent='écoute…';return}
-  if(steps[idx]&&steps[idx].wait){if(!$('next').classList.contains('ready')){$('next').classList.add('ready');$('tlab').textContent='à vous';$('time').textContent='✓';buzz([60,60,60])}return}
+  updateReady();
+  if(steps[idx]&&steps[idx].wait){if($('tlab').textContent!=='à vous'&&$('tlab').textContent!=='your turn'){$('tlab').textContent='à vous';$('time').textContent='✓';buzz([60,60,60])}return}
   elapsed++;
   if(!chronoOn()){draw();return}
   if(left<=0)return;
@@ -1035,7 +1572,7 @@ $('tMinus').onclick=()=>{if(idx<0)return;left=Math.max(1,left-30);draw()};
 $('tPlus').onclick=()=>{if(idx<0)return;if(left<=0){left=0;clearInterval(timer);timer=setInterval(tick,1000);$('tlab').textContent=steps[idx].isDay?'jour':'nuit'}left+=30;total=Math.max(total,left);draw()};
 $('tRestart').onclick=()=>{if(idx<0)return;clearInterval(timer);left=total=steps[idx].t;elapsed=0;paused=false;$('pause').textContent='Pause';$('tlab').textContent=steps[idx].isDay?'jour':'nuit';draw();timer=setInterval(tick,1000)};
 $('tToggle').onclick=()=>{$('chrono').value=chronoOn()?'0':'1';saveSet();syncToggles();if(idx>=0&&steps[idx]){$('tlab').textContent=chronoOn()?(steps[idx].isDay?'jour':'nuit'):'sans chrono';if(chronoOn()&&left<=0){left=total=steps[idx].t}clearInterval(timer);timer=setInterval(tick,1000)}draw()};
-$('mToggle').onclick=()=>{$('music').value=$('music').value==='1'?'0':'1';saveSet();syncToggles();music.apply()};
+$('mToggle').onclick=()=>{if(!isPremium()){openPremium('L\'ambiance musicale fait partie de Premium.');return}$('music').value=$('music').value==='1'?'0':'1';saveSet();syncToggles();music.apply()};
 const goStep=()=>{if(idx<0&&!steps.length)newCycle();enter(idx+1)};
 $('go').onclick=goStep;
 $('next').onclick=()=>{if(asks.length&&!nextWarned){nextWarned=true;$('ask').classList.add('flash');setTimeout(()=>$('ask').classList.remove('flash'),1100);return}
@@ -1086,12 +1623,12 @@ $('wins').onclick=e=>{
   $('go').hidden=false;$('go').textContent='Nouvelle partie';$('go').onclick=()=>{$('go').onclick=goStep;$('newGame').dataset.confirm='1';$('newGame').click()};
   $('undo').hidden=true;$('ask').hidden=true;asks=[];
   const camp=c=>(c.realK?WOLFK.includes(c.realK):isWolfCard(c))?'loups':'village';
-  $('victory').hidden=false;$('victory').innerHTML=(VART[k]||'')+`<h3>${esc(w.n)}</h3><p>${esc(VTEXT[k]||'')}</p>`;
+  $('victory').hidden=false;$('victory').innerHTML=(isPremium()?VART[k]||'':'')+`<h3>${esc(w.n)}</h3><p>${esc(VTEXT[k]||'')}</p>`;
   $('recap').hidden=false;
   $('recap').innerHTML=`<h3>Qui était qui ?</h3><ul>`+cards.map(c=>{const isW=(k==='loups'&&camp(c)==='loups')||(k==='village'&&camp(c)==='village')||(k==='amoureux'&&G.lovers.includes(c.id))||(k===c.k);
     return `<li>${roleIcon(c.realK||c.k,c.realC||c.c,34)}<span><b>${esc(c.p||c.realN||c.n)}</b>${c.p?' · '+(c.realN||c.n):''}${c.realN?' (rôle repris par la Servante)':''}${c.was?' · ex-'+c.was:''}${G.lovers.includes(c.id)?' · Amoureux':''}${G.maire===c.id?' · Maire':''}${G.infected.has(c.id)?' · infecté':''}</span><span class="st">${dead[c.id]?esc(dead[c.id]):'en vie'}${isW?'<br><span class="win">gagnant</span>':''}</span></li>`}).join('')+
     `</ul><div class="ctrl" style="justify-content:flex-start"><button class="main" id="replay">Rejouer avec les mêmes joueurs</button></div>`;
-  $('replay').onclick=()=>{$('recap').hidden=true;$('victory').hidden=true;dropGame();resetGame();$('game').hidden=true;$('hideBtn').hidden=true;$('newGame').hidden=true;$('setup').hidden=false;cardsReady=false;seatPick=[];show(2)};
+  $('replay').onclick=()=>{document.body.classList.remove('focus');$('focusBtn').hidden=true;$('recap').hidden=true;$('victory').hidden=true;dropGame();resetGame();$('game').hidden=true;$('hideBtn').hidden=true;$('newGame').hidden=true;$('setup').hidden=false;cardsReady=false;seatPick=[];show(2)};
 };
 /* ---- Suivi des rôles éliminés ---- */
 const WOLFK=['loups','loupblanc','infect','gml'];
@@ -1188,7 +1725,7 @@ function startDeal(){
     if(i>=players){B.innerHTML=`<h2>Tout le monde a son rôle</h2><p>Rendez le téléphone au meneur.</p><button class="main" id="dOk">C'est fait</button>`;$('dOk').onclick=()=>{D.hidden=true;renderMode()};return}
     const c=cards[i];
     if(phase==='pass')B.innerHTML=`<p>Passez le téléphone à</p><div class="who">${esc(c.p)}</div><p>Personne d'autre ne doit regarder l'écran.</p><button class="main" id="dSee">Je suis ${esc(c.p)} : voir mon rôle</button><button class="ghost" id="dStop">Annuler la distribution</button>`;
-    else B.innerHTML=`${roleIcon(c.k,R[c.k].c,120)}<p>${esc(c.p)}, tu es</p><h2>${R[c.k].n==='Loups-Garous'?'Loup-Garou':R[c.k].n==='Simples villageois'?'Simple villageois':R[c.k].n}</h2><p>${({villageois:'Tu n\'as pas de pouvoir : observe, débats et démasque les Loups-Garous.',loups:'Chaque nuit, avec les autres loups, tu dévores un villageois. Le jour, fais-toi passer pour un innocent.'})[c.k]||R[c.k].d}</p><button class="main" id="dHide">J'ai vu, cacher mon rôle</button>`;
+    else B.innerHTML=`${roleIcon(c.k,R[c.k].c,120)}<p>${esc(c.p)}, tu es</p><h2>${R[c.k].n==='Loups-Garous'?'Loup-Garou':R[c.k].n==='Simples villageois'?'Simple villageois':R[c.k].n}</h2><p class="camp" style="color:${campColor(c.k)};font-weight:800">${CAMP(c.k)}</p><p style="color:#eef0f6;max-width:34ch">${HELP[c.k]||R[c.k].d}</p><button class="main" id="dHide">J'ai vu, cacher mon rôle</button>`;
     if($('dSee'))$('dSee').onclick=()=>{phase='role';draw()};
     if($('dStop'))$('dStop').onclick=()=>{D.hidden=true;buildCards();cardsReady=false;renderMode()};
     if($('dHide'))$('dHide').onclick=()=>{phase='pass';i++;draw()};
@@ -1224,7 +1761,7 @@ function saveGame(){
 function dropGame(){try{localStorage.removeItem('ozlg-game')}catch(e){}$('resume').hidden=true}
 function savedGame(){try{return JSON.parse(localStorage.getItem('ozlg-game')||'null')}catch(e){return null}}
 function showResume(){
-  const g=savedGame();if(!g||!g.steps||!g.steps[g.idx]){$('resume').hidden=true;return}
+  const g=savedGame();if(!isPremium()||!g||!g.steps||!g.steps[g.idx]){$('resume').hidden=true;return}
   const alive=g.cards.filter(c=>!g.dead[c.id]).length,st=g.steps[g.idx];
   const ago=Math.round((Date.now()-g.time)/60000);
   $('resumeInfo').textContent=` ${st.phase} · ${st.name} — ${alive} joueurs en vie sur ${g.cards.length}`+(ago>0?` (il y a ${ago<60?ago+' min':Math.round(ago/60)+' h'})`:'');
@@ -1263,7 +1800,7 @@ function slashSound(c,dest){
 function runIntro(){
   const I=$('intro');if(!I||$('introOn').value!=='1')return;
   I.hidden=false;let done=false;const T=[];
-  const sound=$('sfx').value==='1';const c=sound?sfxCtx():null;const out=c?c.createGain():null;if(out){out.gain.value=.8;out.connect(c.destination)}
+  const sound=sfxOn();const c=sound?sfxCtx():null;const out=c?c.createGain():null;if(out){out.gain.value=.8;out.connect(c.destination)}
   const at=(ms,fn)=>T.push(setTimeout(fn,ms));
   const finish=()=>{if(done)return;done=true;T.forEach(clearTimeout);if(out)out.gain.setTargetAtTime(0,c.currentTime,.15);I.classList.add('out');setTimeout(()=>{I.hidden=true;I.className=''},950)};
   if(c){SFX.wolves(c,out,c.currentTime+.1,.8);
@@ -1337,6 +1874,77 @@ const VART=(()=>{
 const VTEXT={village:'Le soleil se lève sur un village libéré des loups.',loups:'La lune rouge veille sur un village vidé de ses habitants.',amoureux:'Seuls au monde, les Amoureux ont survécu à tout.',
   loupblanc:'Le Loup-Garou Blanc hurle seul sur la montagne.',flute:'Le village tout entier suit la mélodie du Joueur de flûte.',ange:'Éliminé dès le premier vote, l\'Ange s\'élève triomphant.',sectaire:'La secte a eu raison de l\'autre moitié du village.'};
 
+
+/* ---- Langue ---- */
+$('langSel').value=LANG;
+$('langSel').onchange=()=>{try{localStorage.setItem('ozlg-lang',$('langSel').value)}catch(e){}location.reload()};
+/* ---- Mode « un écran par action » ---- */
+function applyView(){
+  const f=isPremium()&&$('viewMode').value==='focus'&&!$('game').hidden;
+  document.body.classList.toggle('focus',f);
+  $('focusBtn').hidden=$('game').hidden;$('focusBtn').textContent=f?'Vue complète':'Un écran par action';
+  if(f){const st=steps[idx];$('fbarInfo').textContent=st?`${st.phase} · ${cards.filter(c=>!dead[c.id]).length} en vie`:'';$('fbarFix').hidden=$('undo').hidden;
+    const sc=$('step');sc.classList.remove('stepcard');void sc.offsetWidth;sc.classList.add('stepcard');window.scrollTo(0,0)}
+}
+$('focusBtn').onclick=()=>{if(!isPremium()){openPremium('Le mode « un écran par action » fait partie de Premium.');return}$('viewMode').value=$('viewMode').value==='focus'?'full':'focus';saveSet();applyView()};
+$('fbarFull').onclick=$('focusBtn').onclick;
+$('fbarFix').onclick=()=>$('undo').click();
+$('fbarHide').onclick=()=>$('hideBtn').click();
+
+
+/* ---- Explication des rôles : camp et façon de jouer ---- */
+const HELP={
+ loups:'Chaque nuit, les Loups-Garous se réveillent ensemble et choisissent une victime. Le jour, ils se font passer pour des villageois.',
+ villageois:'Aucun pouvoir : écoute, débats et vote pour démasquer les Loups-Garous.',
+ voyante:'Chaque nuit, elle découvre le rôle d\'un joueur de son choix. Elle doit guider le village sans se faire repérer par les loups.',
+ sorciere:'Elle possède une potion de vie pour sauver la victime des loups et une potion de mort pour éliminer un joueur. Chacune ne sert qu\'une fois.',
+ chasseur:'S\'il meurt, de nuit comme de jour, il tire aussitôt sur un joueur de son choix, qui meurt avec lui.',
+ cupidon:'La première nuit, il désigne deux Amoureux. Si l\'un meurt, l\'autre meurt de chagrin.',
+ petitefille:'Pendant le tour des loups, elle peut entrouvrir les yeux pour les espionner. Si les loups la surprennent, elle meurt à la place de leur victime.',
+ voleur:'La première nuit, il peut échanger sa carte contre l\'une des deux cartes laissées au centre.',
+ capitaine:'Élu par le village, sa voix compte double et il départage les égalités. En mourant, il désigne son successeur.',
+ salvateur:'Chaque nuit, il protège un joueur de l\'attaque des loups, mais jamais le même deux nuits de suite.',
+ ancien:'Il résiste à la première attaque des Loups-Garous.',
+ bouc:'En cas d\'égalité au vote, c\'est lui qui est éliminé à la place des ex æquo.',
+ idiot:'S\'il est désigné par le vote, il révèle sa carte et il est gracié, mais il ne vote plus.',
+ flute:'Chaque nuit, il charme deux joueurs. Il gagne seul quand tous les joueurs vivants sont charmés.',
+ corbeau:'Chaque nuit, il désigne un joueur qui aura deux voix de plus contre lui au vote suivant.',
+ pyromane:'Une fois dans la partie, il peut incendier un bâtiment, avec l\'extension Le Village.',
+ comedien:'Chaque nuit, il emprunte le pouvoir d\'une des cartes posées au centre, jusqu\'à la nuit suivante.',
+ renard:'Chaque nuit, il désigne un joueur : il apprend s\'il y a un loup parmi ce joueur et ses deux voisins. S\'il n\'y en a pas, il perd son flair.',
+ juge:'Une fois dans la partie, par un signe convenu avec le meneur, il déclenche un second vote immédiat.',
+ soeurs:'Les deux Sœurs se reconnaissent la première nuit et peuvent se faire confiance.',
+ freres:'Les trois Frères se reconnaissent la première nuit et peuvent se faire confiance.',
+ enfant:'La première nuit, il choisit un modèle. Si son modèle meurt, il devient Loup-Garou.',
+ montreur:'Chaque matin, son ours grogne si l\'un de ses voisins est un Loup-Garou.',
+ chevalier:'S\'il est dévoré, le premier Loup-Garou à sa gauche meurt la nuit suivante.',
+ servante:'Quand un joueur est éliminé au vote, elle peut se révéler et reprendre son rôle en secret.',
+ ange:'Il gagne seul s\'il est éliminé au premier vote. Sinon, il joue comme un villageois.',
+ sectaire:'Le village est séparé en deux groupes. Il gagne si tous les joueurs de l\'autre groupe sont éliminés.',
+ villvill:'Un villageois dont la carte est visible de tous : chacun sait qu\'il est innocent.',
+ chienloup:'La première nuit, il choisit de rejoindre les Loups-Garous ou de rester villageois.',
+ loupblanc:'Il joue avec les loups, mais une nuit sur deux il peut dévorer un loup. Il gagne s\'il est le dernier survivant.',
+ infect:'Une fois dans la partie, il peut transformer la victime des loups en Loup-Garou au lieu de la tuer.',
+ gml:'Tant qu\'aucun loup n\'est mort, il dévore une seconde victime chaque nuit.'
+};
+const CAMP=k=>['loups','infect','gml'].includes(k)?'Camp des Loups-Garous':['loupblanc','flute','ange','sectaire'].includes(k)?'Joue pour lui seul':['chienloup','enfant'].includes(k)?'Village… ou loups':'Camp du village';
+const campColor=k=>['loups','infect','gml'].includes(k)?'#d9433b':['loupblanc','flute','ange','sectaire'].includes(k)?'#c084fc':['chienloup','enfant'].includes(k)?'#ffb547':'#6fdc9a';
+
+
+/* ---- Présentation des rôles en jeu ---- */
+function rolesInPlay(){const ks=[];for(const r of ROLES){if(r.auto||r.fill)continue;if(r.wolves||isOn(r.k))ks.push(r.k)}if(cards.some(c=>c.k==='villageois'))ks.push('villageois');return ks}
+function presentStep(){
+  const ks=rolesInPlay();
+  const nm=k=>({loups:'Les Loups-Garous',villageois:'Les simples villageois'})[k]||R[k].n;
+  return {phase:'Avant la nuit',name:'Les rôles en jeu',present:true,wait:true,isDay:true,mood:'aube',
+    say:'Avant que la nuit tombe, voici les rôles en jeu ce soir. '+ks.map(k=>`${nm(k)} : ${HELP[k]||R[k].d}`).join(' ')+' Que la partie commence !'};
+}
+function renderPresent(){
+  const ks=rolesInPlay();
+  $('presentList').innerHTML=ks.map(k=>`<div class="pcard" data-pk="${k}">${roleIcon(k,R[k].c,44)}<div><b>${k==='loups'?`Loups-Garous × ${wolves}`:k==='villageois'?`Simples villageois × ${cards.filter(c=>c.k==='villageois').length}`:R[k].n}</b><small style="color:${campColor(k)}">${CAMP(k)}</small><span>${HELP[k]||R[k].d}</span></div></div>`).join('');
+}
+$('presentSkip').onclick=()=>{stopVoice();speaking=false;afterVoiceFn=null;enter(idx+1)};
+
 /* ---- Questions au meneur : la narration suit ce qui s'est vraiment passé ---- */
 let G={};
 function resetG(){G={foxLost:false,lovers:[],prot:null,lastProt:null,victim:null,gml:null,white:null,poison:null,heal:false,infect:false,
@@ -1365,12 +1973,17 @@ function showAsk(){
   $('askChips').innerHTML=list.map(c=>`<button class="chip" data-a="${c.id}">${roleIcon(c.k,c.c,30)}${lab(c)}</button>`).join('');
   $('askBtns').innerHTML=(o.opts||[]).map((x,i)=>`<button class="${x.main?'main':'ghost'}" data-o="${i}">${x.t}</button>`).join('')
     +(o.pick===2?'<button class="main" data-v="1" disabled>Valider</button>':'')
-    +'<button class="ghost" data-skip="1">Passer</button>';$('askBtns').style.justifyContent=o.center?'center':'';
+    +'<button class="ghost" data-skip="1">Passer</button>';
+}
+function updateReady(){
+  const s=steps[idx];if(!s||$('game').hidden)return;
+  const r=!speaking&&!asks.length&&!afterVoiceFn&&(s.wait||!chronoOn()||(left<=0&&$('auto').value!=='1'));
+  $('next').classList.toggle('ready',r);
 }
 function answer(v){
   const o=asks.shift();try{o.done(v)}catch(e){}
-  renderBoard();showAsk();
-  if(!asks.length){checkWin();if(!asks.length&&!pendingAdvance)$('next').classList.add('ready');if(!asks.length&&pendingAdvance){pendingAdvance=false;setTimeout(()=>afterVoice(()=>enter(idx+1),900),600)}}
+  renderBoard();showAsk();updateReady();
+  if(!asks.length){checkWin();if(!asks.length&&pendingAdvance){pendingAdvance=false;setTimeout(()=>afterVoice(()=>enter(idx+1),900),600)}}
 }
 $('askChips').onclick=e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const o=asks[0];if(!o)return;const id=b.dataset.a;
@@ -1381,7 +1994,7 @@ $('askChips').onclick=e=>{
 };
 $('askBtns').onclick=e=>{
   const b=e.target.closest('button');if(!b||!asks[0])return;
-  if(b.dataset.skip){asks.shift();showAsk();if(!asks.length&&!pendingAdvance)$('next').classList.add('ready');if(!asks.length&&pendingAdvance){pendingAdvance=false;afterVoice(()=>enter(idx+1),800)}return}
+  if(b.dataset.skip){asks.shift();showAsk();if(!asks.length&&pendingAdvance){pendingAdvance=false;afterVoice(()=>enter(idx+1),800)}return}
   if(b.dataset.v){answer(askSel.slice());return}
   answer(asks[0].opts[+b.dataset.o].v);
 };
@@ -1411,12 +2024,12 @@ function nightAsk(s){
   if(k==='voleur'&&me&&seated())ask({q:'Le Voleur échange-t-il sa carte ?',sub:'Les deux cartes du centre sont des Simples villageois.',opts:[{t:'Non, il garde sa carte',v:'n'},{t:'Oui, il devient Simple villageois',v:'y'}],done:v=>{if(v==='y'){const c=me;c.k='villageois';c.n='Villageois (ex-Voleur)';c.c=R.villageois.c;note((c.p||'Le Voleur')+' devient Simple villageois')}}});
   if(k==='cupidon'&&me)ask({q:'Qui sont les deux Amoureux ?',sub:'Touchez les deux cartes, puis Valider.',pick:2,done:v=>{G.lovers=v||[];if(v)note('Amoureux : '+v.map(x=>(cardBy(x).p||cardBy(x).n)).join(' et '))}});
   if(k==='salvateur'&&me)ask({q:'Qui le Salvateur protège-t-il ?',sub:G.lastProt?'Il ne peut pas protéger deux nuits de suite le même joueur.':'',pick:1,from:c=>c.id!==G.lastProt,opts:[NONE],done:v=>{G.prot=v}});
+  if(k==='loups'&&firstOf('petitefille'))setTimeout(()=>{if(steps[idx]===s){const pf=firstOf('petitefille');if(pf)ask({q:'Les Loups-Garous ont-ils surpris la Petite Fille en train d\'espionner ?',sub:'Si oui, elle meurt à la place de la victime prévue.',opts:[{t:'Non',v:'n',main:1},{t:'Oui, elle est surprise',v:'y'}],done:v=>{if(v==='y'){G.victim=pf.id;G.victimAnswered=true;note('La Petite Fille a été surprise par les loups')}}})}},0);
   if(k==='loups'&&cards.some(c=>isAlive(c)&&isWolfCard(c)))ask({q:'Qui les Loups-Garous dévorent-ils ?',pick:1,from:nonWolf,opts:[NONE],done:v=>{G.victim=v;G.victimAnswered=true;if(v)note('Victime désignée par les loups : '+(cardBy(v).p||cardBy(v).n))}});
   if(k==='infect'&&me&&!G.infectUsed&&G.victim)ask({q:`L'Infect Père des Loups infecte-t-il ${(cardBy(G.victim).p||cardBy(G.victim).n)} ?`,sub:'La victime ne meurt pas et devient Loup-Garou en secret.',opts:[{t:'Oui, il infecte',v:'y',main:1},{t:'Non',v:'n'}],done:v=>{if(v==='y'){G.infect=true;G.infectUsed=true}}});
   if(k==='gml'&&me&&!cards.some(c=>dead[c.id]&&isWolfCard(c)))ask({q:'Quelle seconde victime le Grand Méchant Loup dévore-t-il ?',pick:1,from:c=>nonWolf(c)&&c.id!==G.victim,opts:[NONE],done:v=>{G.gml=v}});
   if(k==='loupblanc'&&me)ask({q:'Le Loup-Garou Blanc dévore-t-il un autre loup ?',pick:1,from:c=>isWolfCard(c)&&c.k!=='loupblanc',opts:[NONE],done:v=>{G.white=v}});
-  if(k==='sorciere'&&me)ask({q:'Que fait la Sorcière cette nuit ?',sub:'Elle a le droit de ne rien faire.',center:1,opts:[{t:'Elle ne fait rien',v:'none',main:1},{t:'Elle utilise une potion',v:'act'}],done:v=>{if(v==='act')ozWitch()}});
-function ozWitch(){
+  if(k==='sorciere'&&me){
     if(!G.healUsed&&G.victim&&!G.infect)ask({q:`La Sorcière sauve-t-elle ${(cardBy(G.victim).p||cardBy(G.victim).n)} avec sa potion de vie ?`,opts:[{t:'Oui, elle le sauve',v:'y',main:1},{t:'Non',v:'n'}],done:v=>{if(v==='y'){G.heal=true;G.healUsed=true;note('Potion de vie utilisée')}}});
     if(!G.poisonUsed)ask({q:'La Sorcière utilise-t-elle sa potion de mort ?',sub:'Touchez la carte du joueur empoisonné, ou Personne.',pick:1,opts:[NONE],done:v=>{if(v){G.poison=v;G.poisonUsed=true;note('Potion de mort sur '+(cardBy(v).p||cardBy(v).n))}}});
     else ask({q:'La Sorcière n\'a plus de potion de mort.',sub:G.healUsed?'Ses deux potions sont utilisées : elle n\'a plus de pouvoir.':'',opts:[{t:'Compris',v:null,main:1}],done:()=>{}});
@@ -1451,7 +2064,7 @@ function dawn(s){
   if(G.crow&&!dead[G.crow]){t+=nm(G.crow)?` Une plume noire a été déposée devant la maison de ${nm(G.crow)} : le Corbeau lui inflige deux voix de plus au vote.`:' Le Corbeau a désigné un joueur : il aura deux voix de plus au vote.'}
   G.crowToday=G.crow;G.crow=null;
   const bear=firstOf('montreur');
-  if(isOn('montreur')&&bear){if(seated()){const g=neighbours(bear.id).some(isWolfCard);t+=` Le Montreur d'ours se promène avec son ours… ${g?'et l\'ours grogne !':'l\'ours reste silencieux.'}`;if(g&&$('sfx').value==='1')setTimeout(()=>{const c=sfxCtx();if(c)SFX.growl(c,c.destination,c.currentTime+.05,1.6,180,.5)},5000)}else t+=' Le Montreur d\'ours se promène avec son ours…'}
+  if(isOn('montreur')&&bear){if(seated()){const g=neighbours(bear.id).some(isWolfCard);t+=` Le Montreur d'ours se promène avec son ours… ${g?'et l\'ours grogne !':'l\'ours reste silencieux.'}`;if(g&&sfxOn())setTimeout(()=>{const c=sfxCtx();if(c)SFX.growl(c,c.destination,c.currentTime+.05,1.6,180,.5)},5000)}else t+=' Le Montreur d\'ours se promène avec son ours…'}
   return t;
 }
 function resultAsk(s){
@@ -1460,8 +2073,8 @@ function resultAsk(s){
     G.votes++;
     if(v==='tie'){
       const bouc=firstOf('bouc');
-      if(bouc){if($('sfx').value==='1'){playSfx('execution');later.min=5600}later(`Égalité ! Comme le veut la coutume, le Bouc émissaire${nm(bouc.id)?', '+nm(bouc.id)+',':''} est sacrifié à la place des ex æquo.`);kill(bouc.id,'bouc');return}
-      if(G.maire&&!dead[G.maire]){ask({q:'Égalité : qui le Maire désigne-t-il ?',pick:1,opts:[NONE],done:x=>{if(x){if($('sfx').value==='1'){playSfx('execution');later.min=5600}later(nm(x)?`Le Maire tranche : ${nm(x)} est éliminé. C'était ${art(x)}.`:`Le Maire tranche. ${Cap(art(x))} est éliminé.`);kill(x,'maire')}}});return}
+      if(bouc){if(sfxOn()){playSfx('execution');later.min=5600}later(`Égalité ! Comme le veut la coutume, le Bouc émissaire${nm(bouc.id)?', '+nm(bouc.id)+',':''} est sacrifié à la place des ex æquo.`);kill(bouc.id,'bouc');return}
+      if(G.maire&&!dead[G.maire]){ask({q:'Égalité : qui le Maire désigne-t-il ?',pick:1,opts:[NONE],done:x=>{if(x){if(sfxOn()){playSfx('execution');later.min=5600}later(nm(x)?`Le Maire tranche : ${nm(x)} est éliminé. C'était ${art(x)}.`:`Le Maire tranche. ${Cap(art(x))} est éliminé.`);kill(x,'maire')}}});return}
       later('Égalité ! Un nouveau vote a lieu entre les ex æquo.');setTimeout(()=>$('tie').click(),3500);return;
     }
     if(!v){later('Le village n\'a éliminé personne aujourd\'hui.');return}
@@ -1469,7 +2082,7 @@ function resultAsk(s){
     if(c.k==='idiot'&&!G.idiot){G.idiot=true;note('L\'Idiot du village est gracié');later('Surprise : c\'est l\'Idiot du village ! Le village l\'épargne, mais il ne votera plus.');return}
     const sv=firstOf('servante');
     const execute=()=>{
-      if($('sfx').value==='1'){playSfx('execution');later.min=5600}
+      if(sfxOn()){playSfx('execution');later.min=5600}
       later(`Le village a tranché. ${nm(v)||'Le condamné'} retourne sa carte : c'était ${art(v)} !`);
       kill(v,'vote');
       if(c.k==='ange'&&first)G.angelWin=true;
@@ -1480,7 +2093,7 @@ function resultAsk(s){
         G.servantUsed=true;
         const role={k:c.k,n:c.n,c:c.c};c.realK=c.k;c.realN=c.n;c.realC=c.c;c.k='servante';c.n='Servante dévouée';c.c=R.servante.c;sv.was='Servante dévouée';Object.assign(sv,role);
         if(G.lovers.includes(v)){}  /* le lien amoureux reste attaché au joueur */
-        if($('sfx').value==='1'){playSfx('execution');later.min=5600}
+        if(sfxOn()){playSfx('execution');later.min=5600}
         later(`${nm(sv.id)||'La Servante dévouée'} se révèle : c'est la Servante dévouée ! Elle reprend en secret le rôle de ${nm(v)||'la personne condamnée'}. ${nm(v)?nm(v)+' quitte':'Le condamné quitte'} la partie sans montrer sa carte.`);
         note(`${sv.p||'La Servante'} reprend le rôle : ${role.n}`);
         kill(v,'vote');
@@ -1521,56 +2134,21 @@ function resetGame(){
   $('tlab').textContent='prêt';$('go').hidden=false;$('go').textContent=isOn('ange')?'Lancer le jour 0':'Lancer la nuit';$('pause').disabled=true;$('pause').textContent='Pause';
   $('tl').innerHTML='';draw();
 }
-$('start').onclick=()=>{
-  if(distMode==='anon'||!cardsReady)buildCards();resetG();$('journal').innerHTML='';resetGame();renderBoard();$('setup').hidden=true;$('game').hidden=false;$('newGame').hidden=false;$('hideBtn').hidden=false;applyDiscreet();
+$('start').onclick=()=>showAd('start',startGame);
+function startGame(){
+  if(distMode==='anon'||!cardsReady)buildCards();resetG();$('journal').innerHTML='';resetGame();renderBoard();$('setup').hidden=true;$('game').hidden=false;$('newGame').hidden=false;$('hideBtn').hidden=false;applyDiscreet();applyView();
   speak(`Bienvenue à Thiercelieux. ${players} joueurs, dont ${wolves} Loup${wolves>1?'s':''}-Garou${wolves>1?'s':''}, sont réunis ce soir.`);
-};
+}
 $('newGame').onclick=()=>{
   if(steps.length&&!$('game').hidden&&$('newGame').dataset.confirm!=='1'){
     $('newGame').dataset.confirm='1';$('newGame').textContent='Confirmer ?';
     setTimeout(()=>{$('newGame').dataset.confirm='';$('newGame').textContent='Nouvelle partie'},3000);return;
   }
   $('newGame').dataset.confirm='';$('newGame').textContent='Nouvelle partie';
-  dropGame();$('hideBtn').hidden=true;$('dim').classList.remove('on');resetGame();cardsReady=false;seatPick=[];$('game').hidden=true;$('setup').hidden=false;$('newGame').hidden=true;show(0);
+  dropGame();$('hideBtn').hidden=true;document.body.classList.remove('focus');$('focusBtn').hidden=true;$('dim').classList.remove('on');resetGame();cardsReady=false;seatPick=[];$('game').hidden=true;$('setup').hidden=false;$('newGame').hidden=true;show(0);
 };
-syncToggles();loadVoices();setTimeout(loadVoices,800);setPlayers(players,false);renderNames();show(0);draw();showResume();runIntro();
+syncToggles();loadVoices();setTimeout(loadVoices,800);setPlayers(players,false);renderNames();show(0);draw();applyPremium();startI18n();runIntro();
 }
-</script>
-
-<style>
-#ozDemoBadge{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:9998;background:#d62828;color:#fff;font:800 14px/1 Nunito,system-ui,sans-serif;letter-spacing:.08em;padding:7px 14px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.45);pointer-events:none}
-.ozDemoModal{position:fixed;inset:0;z-index:9999;background:rgba(5,10,20,.88);display:flex;align-items:center;justify-content:center;padding:20px}
-.ozDemoModal[hidden]{display:none}
-.ozDemoBox{max-width:460px;width:100%;background:#15213b;border:2px solid #d62828;border-radius:16px;padding:26px 22px;text-align:center;color:#eef0f6;font:16px/1.55 Nunito,system-ui,sans-serif}
-.ozDemoTag{display:inline-block;background:#d62828;color:#fff;font-weight:800;letter-spacing:.1em;padding:6px 16px;border-radius:999px;margin-bottom:14px}
-.ozDemoBox h2{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;font-size:28px;margin:0 0 10px}
-.ozDemoBox p{margin:0 0 12px;color:#cfd6e6}
-.ozDemoBox a{color:#ffd27a}
-.ozDemoBtn{display:inline-block;margin-top:8px;background:#d62828;color:#fff;border:0;border-radius:10px;padding:12px 22px;font:800 16px Nunito,system-ui,sans-serif;cursor:pointer;text-decoration:none}
-</style>
-<div id="ozDemoBadge">DÉMO · 1 tour</div>
-<div class="ozDemoModal" id="ozDemoStart">
- <div class="ozDemoBox">
-  <span class="ozDemoTag">DÉMO</span>
-  <h2>Oz Loup-Garou</h2>
-  <p>Vous jouez à la <strong>version démo</strong> : la partie s'arrête après <strong>1 tour</strong> (1 nuit et 1 jour).</p>
-  <p>La version complète est l'appli Android, actuellement en test.</p>
-  <button class="ozDemoBtn" id="ozDemoGo">Commencer la démo</button>
- </div>
-</div>
-<div class="ozDemoModal" id="ozDemoEndBox" hidden>
- <div class="ozDemoBox">
-  <span class="ozDemoTag">DÉMO TERMINÉE</span>
-  <h2>Fin du tour de démo</h2>
-  <p>Pour continuer la partie jusqu'au bout, avec toutes les extensions, passez à l'appli Android Oz Loup-Garou.</p>
-  <p>Elle est en test gratuit : envoyez votre adresse Gmail à <a href="mailto:ozvitrine+ozloupgarou@gmail.com">ozvitrine+ozloupgarou@gmail.com</a> et nous vous ajoutons aux testeurs.</p>
-  <a class="ozDemoBtn" href="../">Découvrir l'appli</a>
-  <p style="margin-top:14px"><a href="" onclick="location.reload();return false">Rejouer la démo</a></p>
- </div>
-</div>
-<script>
-document.getElementById('ozDemoGo').onclick=function(){document.getElementById('ozDemoStart').hidden=true};
-window.ozDemoEnd=function(){document.getElementById('ozDemoEndBox').hidden=false};
 </script>
 </body>
 </html>
