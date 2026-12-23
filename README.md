@@ -1,0 +1,19 @@
+# Oz Loup-Garou
+
+Le meneur de jeu du Loup-Garou : distribution des rôles, appels de nuit à voix haute,
+chronos, ambiances sonores et narration avec les prénoms des joueurs.
+
+- Site : https://ozvitrine.github.io/Oz_Loup_Garou/
+- Jouer dans le navigateur : https://ozvitrine.github.io/Oz_Loup_Garou/jeu/
+- Toutes les applications Oz-Vitrine : https://ozvitrine.github.io/
+
+## Contenu du dépôt
+
+| Dossier / fichier | Rôle |
+|---|---|
+| `index.html`, `guide.html`, `changelog.html`, `privacy.html`, `terms.html` | Site GitHub Pages |
+| `jeu/index.html` | La démo (1 tour), jouable dans le navigateur |
+| `captures/` | Captures d'écran |
+
+© 2026 Christophe VIDAL. Application indépendante, non affiliée au jeu
+« Les Loups-Garous de Thiercelieux ».
